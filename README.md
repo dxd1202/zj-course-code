@@ -9,7 +9,7 @@
 第一次打开本仓库的同学，不用把所有文档一口气全看完，按下面 **5 步**走就能直接开工：
 
 1. **5 分钟摸清全局并选岗**
-   先看 [docs/00_课程总方案.md](docs/00_课程总方案.md)（知道这门课教什么、实操怎么做）和 [docs/02_备课任务书与选岗指南.md](docs/02_备课任务书与选岗指南.md) 前两节（看清 5 个角色各干什么），然后到 [WPS 共享分工表](https://365.kdocs.cn/l/cnBZVMQA3QAX) 认领自己的角色和任务。
+   先看 [docs/00_课程总方案.md](docs/00_课程总方案.md)（知道这门课教什么、实操怎么做）和 [docs/02_备课任务书与选岗指南.md](docs/02_备课任务书与选岗指南.md) 前两节（看清 5 个角色各干什么），然后到 [WPS 共享分工表](https://365.kdocs.cn/l/coMrD14ennnR) 认领自己的角色和任务。
 2. **按角色准备工具**
    - **技术 1 / 技术 2 / 技术 3**：确认队长已把你加进本仓库 Collaborators，按第四节命令把本仓库克隆到本地，并在**外部同级目录** `../thuei-2` 克隆上游旧仓库。推荐直接用 AI 编程工具（Antigravity / Cursor / Claude Code / Codex 等）打开 `zj-course-code/` 文件夹，会自动加载 [AGENTS.md](AGENTS.md) 里的全部规范与红线。不熟悉 Git 没关系，遇到报错随时查第四节命令速查或直接把报错贴给 AI 问。
    - **课件制作**：不用装 Git，直接在 GitHub 网页查看 `docs/` 文档即可，做好的 PPT 原稿与大文件传到 [清华共享云盘](https://cloud.tsinghua.edu.cn/d/14cf20e337684860b4bc/)。
@@ -25,7 +25,7 @@
 
 ## 二、快速入口与文档导航
 
-- **共享分工与认领表（WPS 金山文档）**：https://365.kdocs.cn/l/cnBZVMQA3QAX
+- **共享分工与认领表（WPS 金山文档）**：https://365.kdocs.cn/l/coMrD14ennnR
 - **授课资料共享云盘（清华云盘，放 PPT / 真车视频 / 卡片原稿）**：https://cloud.tsinghua.edu.cn/d/14cf20e337684860b4bc/
 - **AI 协作规范（用 Agent 打开本仓自动加载）**：[AGENTS.md](AGENTS.md)
 - **核心文档（按 `00–06` 顺序查阅）**：
