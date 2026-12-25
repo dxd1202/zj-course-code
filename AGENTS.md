@@ -26,7 +26,7 @@ description: 清华大学自动化系「之江寻智」2027寒假实践核心组
 1. [docs/03_技术接口约定.md](docs/03_技术接口约定.md) — **最高优先级接口契约**：明确了 `技术 1 / 技术 2 / 技术 3` 的文件归属、`Running.py` 7 号注册、`ReactorChallenge.py` 五接口签名、`task_config.yaml` 字段名、`/tmp/thuei_estop` 急停协议、`TaskLogger` CSV 字段与移动视觉调用约定。
 2. [patches/PATCH_LOG.md](patches/PATCH_LOG.md) — 上游仓库 `thuasta/thuei-2` 的 `C1–C13` 兼容补丁跟踪表。
 3. [docs/04_软件准备与验收清单.md](docs/04_软件准备与验收清单.md) — 软硬件基线、工具 `A1–A18` 与样车验收项 `T1–T14` 细则。
-4. [docs/01_课程表.md](docs/01_课程表.md)、[docs/02_备课任务书与选岗指南.md](docs/02_备课任务书与选岗指南.md) 与 [docs/06_机房组网与VibeCoding部署指南.md](docs/06_机房组网与VibeCoding部署指南.md) — 课程日程、5 人分工、机房 Harness 与各阶段任务细则。
+4. [docs/00_课程总方案.md](docs/00_课程总方案.md)、[docs/01_课程表.md](docs/01_课程表.md)、[docs/02_备课任务书与选岗指南.md](docs/02_备课任务书与选岗指南.md) 与 [docs/06_机房组网与VibeCoding部署指南.md](docs/06_机房组网与VibeCoding部署指南.md) — 课程总方案、日程表、5 人分工、机房 Harness 与各阶段任务细则。
 
 ### 2.1 充分复用上游 `thuei-2` 现成模块（禁止重复造轮子）
 
