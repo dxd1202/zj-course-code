@@ -54,6 +54,11 @@ cd zj-course-code
 ```
 
 - **参考上游旧代码 `thuasta/thuei-2`**：请克隆到本仓库**外部同级目录**（如 `../thuei-2`，地址 `https://github.com/thuasta/thuei-2`），不要放进 `zj-course-code/` 内部；修改后的上游文件按原相对路径拷入 `patches/files/`。
+- **充分复用 `thuei-2` 现成素材与模块（避免重复造轮子）**：
+  - **课件制作 / 总统筹（做 PPT 与卡片）**：直接复用 `../thuei-2/培训文档/` 里的现成图文——`2_ssh/`（VS Code SSH 连车截图与步骤）、`3_Camera and Ultrasound/`（16 张相机/超声波图与视频）、`4_wheels/`（I2C 地址与四轮编号图）、`5_ArmControl/`（机械臂坐标与舵机图）、`0_小车安装/` 与 `1_开发工具/`（跳过 `6_qrcode/`）；
+  - **技术 1（`T1`）**：写 `tools/demo_all.py` 参考 `MecanumControl/Car_*_Demo.py` 和 `HiwonderSDK/*Demo.py`；写 `tools/lab_calibrate.py` 复用 `yaml_handle.py` 保证 `lab_config.yaml` 格式兼容；
+  - **技术 2（`T2a`）**：写巡线与避障直接复用 `HiwonderSDK/mecanum.py`（`MecanumChassis`）与 `HiwonderSDK/PID.py`，不必手算四轮转速；
+  - **技术 3（`T2b`）**：对照 `Functions/EmptyFunc.py` 对齐 `Running.py` 五接口，参考 `ArmIK/ArmMoveIK.py` 的调用方式（严禁照抄 `ColorSorting.py` 坐标）。
 - **运行无硬件测试**：仓库已配 `pytest.ini`，在仓库根目录直接执行 `pytest` 即可，无需在业务代码里手写 `sys.path.append`。
 - **非代码同学（课件制作）**：无需安装 Git，在网页端查看 `docs/` 文档即可，PPT 原稿直接传清华云盘。
 

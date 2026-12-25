@@ -28,6 +28,16 @@ description: 清华大学自动化系「之江寻智」2027寒假实践核心组
 3. [docs/04_软件准备与验收清单.md](docs/04_软件准备与验收清单.md) — 软硬件基线、工具 `A1–A18` 与样车验收项 `T1–T14` 细则。
 4. [docs/01_课程表.md](docs/01_课程表.md) 与 [docs/02_备课任务书与选岗指南.md](docs/02_备课任务书与选岗指南.md) — 课程日程、5 人分工与各阶段任务细则。
 
+### 2.1 充分复用上游 `thuei-2` 现成模块（禁止重复造轮子）
+
+协作者本地通常在同级目录 `../thuei-2` 存有上游仓库（`https://github.com/thuasta/thuei-2`，核心代码位于 `thuei-1/sdk-python/`）。生成代码或文档前，**优先检查并复用以下上游现成资产**：
+- **底盘与控制**：复用 `HiwonderSDK/mecanum.py`（`MecanumChassis`）与 `HiwonderSDK/PID.py`，不要从零手写麦轮四轮运动学解算；
+- **配置读写**：`tools/lab_calibrate.py` 与视觉模块优先复用 `yaml_handle.py` 读写 `lab_config.yaml`，保证与原仓库格式 100% 兼容；
+- **状态机接口模板**：参考 `Functions/EmptyFunc.py` 与 `Functions/Running.py` 对齐 `ReactorChallenge.py` 的 `init/start/stop/exit/run` 五接口；
+- **硬件演示参考**：编写 `tools/demo_all.py` 时参考 `MecanumControl/Car_*_Demo.py` 及 `HiwonderSDK/MotorControlDemo.py`、`PWMServoControlDemo.py`、`Servo_test.py`；
+- **机械臂调用**：参考 `ArmIK/ArmMoveIK.py` 的调用方式（但**严禁照抄** `Functions/ColorSorting.py` 中的分拣坐标）；
+- **图文与讲义素材**：制作文档、排障卡或课件大纲时，可指引复⽤ `../thuei-2/培训文档/` 下的 `0_小车安装`、`1_开发工具`、`2_ssh`（含 VS Code SSH 截图）、`3_Camera and Ultrasound`、`4_wheels`（含 I2C/轮子编号图）、`5_ArmControl`；**跳过 `6_qrcode`**（不纳入本次课程）。
+
 ---
 
 ## 3. 目标硬件与运行环境基线
