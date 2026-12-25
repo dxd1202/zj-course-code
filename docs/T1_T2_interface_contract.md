@@ -9,9 +9,9 @@
 
 | 负责人 | 任务 | 参考节点 | 负责文件 |
 |---|---|---|---|
-| **技术 1** | `T1` | `12.28 晚` | `patches/`（C1–C13 补丁）、`sdk-python/tools/env_check.py`、`sdk-python/tools/emergency_stop.py`、`sdk-python/tools/rpc_task.py`、`sdk-python/tools/lab_calibrate.py`、`sdk-python/tools/demo_all.py`、`sdk-python/tools/camera_probe.py`、`sdk-python/common/task_logger.py` |
-| **技术 2** | `T2a` | `12.29 晚` | `sdk-python/vision/line_patrol.py`（红线中心计算与巡线控制辅助）、`sdk-python/vision/obstacle_avoid.py`（超声波避障与重新寻线辅助）、`sdk-python/vision/status_light.py`（拓展：限定 ROI 蓝/绿灯牌判读） |
-| **技术 3** | `T2b` | `12.29 晚` | `sdk-python/config/task_config.yaml`、`sdk-python/common/arm_actions.py`、`reference/teacher_solution/`（先写完整参考解）、`sdk-python/Functions/ReactorChallenge.py`（由完整版复制挖空生成的学生填空版）、`sdk-python/tests/fake_hw.py`、`sdk-python/tests/test_state_machine.py` |
+| **技术 1** | `T1` | `1.3 晚`（元旦假期最后一天） | `patches/`（C1–C13 补丁）、`sdk-python/tools/env_check.py`、`sdk-python/tools/emergency_stop.py`、`sdk-python/tools/rpc_task.py`、`sdk-python/tools/lab_calibrate.py`、`sdk-python/tools/demo_all.py`、`sdk-python/tools/camera_probe.py`、`sdk-python/common/task_logger.py` |
+| **技术 2** | `T2a` | `1.3 晚`（元旦假期最后一天） | `sdk-python/vision/line_patrol.py`（红线中心计算与巡线控制辅助）、`sdk-python/vision/obstacle_avoid.py`（超声波避障与重新寻线辅助）、`sdk-python/vision/status_light.py`（拓展：限定 ROI 蓝/绿灯牌判读） |
+| **技术 3** | `T2b` | `1.3 晚`（元旦假期最后一天） | `sdk-python/config/task_config.yaml`、`sdk-python/common/arm_actions.py`、`reference/teacher_solution/`（先写完整参考解）、`sdk-python/Functions/ReactorChallenge.py`（由完整版复制挖空生成的学生填空版）、`sdk-python/tests/fake_hw.py`、`sdk-python/tests/test_state_machine.py` |
 
 > **学生版生成方式**：技术 3 **先写好教师完整参考解**（`reference/teacher_solution/`），在模拟测试和 1 号样车上验证跑通后，**再复制挖空成学生填空版**（`sdk-python/Functions/ReactorChallenge.py`），确保底层安全框架完整、接口 100% 一致且难度可控。
 

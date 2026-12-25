@@ -46,7 +46,7 @@ zj-course-code/
 ## 二、任务书与分工表协作流程
 
 1. **先在共享表认领**：打开 [ROLES_QUICKSTART.md](docs/ROLES_QUICKSTART.md) 3 分钟选岗，再到 [WPS 共享分工表](https://365.kdocs.cn/l/ck53sfRRQGW1) 填姓名认领（课程组 5 人 = 3 技术 + 1 课件制作 + 1 总统筹；4 份 PPT 由专人统一制作，正式上课时由全队多人分工主讲；打印装袋交公共池）。
-2. **阶段一（无车并行）**：
+2. **阶段一（前期开发与筹备，`1.3 晚` 元旦假期结束前收口）**：
    - **技术 1（`T1`）**、**技术 2（`T2a`）**、**技术 3（`T2b`）** 先对照 [docs/T1_T2_interface_contract.md](docs/T1_T2_interface_contract.md) 确认字段名和函数签名，各自在独立分支并行开发（**学生版代码采用“先写完整版验证 → 再复制挖空”**）。
    - 如开发过程中要改 `task_config.yaml` 字段名、急停协议或模块签名，**必须先在群里同步并更新接口约定文档**。
 3. **阶段二（考试期异步接力）**：
@@ -109,7 +109,7 @@ git push -u origin feat/t1-patches-tools
 
 - **绝对不要提交**：`wheels/`、`.whl`、系统镜像（`.img`）、实拍视频、运行日志/CSV、路由器密码、真实 IP 表（`device_ips.*`）、学生姓名学号等敏感信息。
 - **遇到冲突不要慌**：先 `git pull origin main` 看冲突文件，保留正确逻辑后重新 `git add` + `git commit`；不确定时直接在群里喊对方一起看 1 分钟，不要强推 `git push -f`。
-- **实车测试改动及时记录**：1.5–1.9 在 1 号样车上调出来的非秘密修复，当天推回仓库，避免只留在小车 TF 卡里丢失。
+- **实车测试改动及时记录**：在 1 号样车联调期间调出来的非秘密修复，当天推回仓库，避免只留在小车 TF 卡里丢失。
 - **换行符已统一**：仓库根目录已配 `.gitattributes`，强制 `.sh/.py/.yaml/.md` 使用 Linux `LF` 换行符，防止 Windows 提交的脚本在香橙派 Ubuntu 上报 `/bin/bash^M` 错误。
 - **PR 自动带检查单**：在 GitHub 提 Pull Request 时会自动加载 `.github/pull_request_template.md`，合并前花 10 秒逐项打勾即可。
 
