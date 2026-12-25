@@ -2,7 +2,28 @@
 
 清华大学自动化系 2027 寒假社会实践 **「之江寻智」** 课程代码与协作仓库（仅核心组私有）。
 
-## 快速入口
+---
+
+## 一、刚拿到仓库，怎么从零开始？（协作全流程）
+
+第一次打开本仓库的同学，不用把所有文档一口气全看完，按下面 **5 步**走就能直接开工：
+
+1. **5 分钟摸清全局并选岗**
+   先看 [docs/00_课程总方案.md](docs/00_课程总方案.md)（知道这门课教什么、实操怎么做）和 [docs/02_备课任务书与选岗指南.md](docs/02_备课任务书与选岗指南.md) 前两节（看清 5 个角色各干什么），然后到 [WPS 共享分工表](https://365.kdocs.cn/l/cnBZVMQA3QAX) 认领自己的角色和任务。
+2. **按角色准备工具**
+   - **技术 1 / 技术 2 / 技术 3**：请确认队长已把你加进本仓库 Collaborators，按第四节命令把本仓库克隆到本地，并在**外部同级目录** `../thuei-2` 克隆上游旧仓库。推荐直接用 AI 编程工具（Antigravity / Cursor / Claude Code / Codex 等）打开 `zj-course-code/` 文件夹，会自动加载 [AGENTS.md](AGENTS.md) 里的全部规范与红线。
+   - **课件制作**：不用装 Git，直接在 GitHub 网页查看 `docs/` 文档即可，做好的 PPT 原稿与大文件传到 [清华共享云盘](https://cloud.tsinghua.edu.cn/d/14cf20e337684860b4bc/)。
+3. **对齐接口，各自并行开工**
+   三位技术同学开工前先花 10 分钟核对 [docs/03_技术接口约定.md](docs/03_技术接口约定.md) 里的文件归属、函数签名和 `task_config.yaml` 字段名；然后各自从 `main` 拉自己的功能分支、只改自己负责的目录（让 AI 干活时，直接告诉它你的角色和任务编号，如“我是技术 2，做 `T2a`”）。
+4. **自测 → 提 PR → 同步进度**
+   代码写完后先在本地跑基本检查（如根目录运行 `pytest`、`git status` 确认没误加大文件/IP/隐私），推送分支并在 GitHub 提 Pull Request（会自带自查勾选单）合入 `main`。每次完成后顺手去 WPS 共享表勾进度，方便下游同学接棒。
+   > **三大载体各管一摊**：**Git 仓库**管代码与权威文档 ｜ **WPS 共享表**管分工认领、任务进度与每台车实测 IP ｜ **清华云盘**管 PPT 原稿、真车演示视频、卡片排版等大文件。
+5. **样车接力联调、封版与还车复原**
+   按 `P3（1 号样车镜像备份与隔离环境） → T5（底层 8 项体检） → T6a（移动与视觉调通） → T6b（机械臂 4 步跑通、录素材并删净 1 号车教师答案）` 依次上车接力，样车期间的通用修复当天推回 `main`；出发前彩排完在 `main` 打 `v1.0-freeze` 封版；返校还车前执行 `Z3` 彻底清理恢复原状。
+
+---
+
+## 二、快速入口与文档导航
 
 - **共享分工与认领表（WPS 金山文档）**：https://365.kdocs.cn/l/cnBZVMQA3QAX
 - **授课资料共享云盘（清华云盘，放 PPT / 真车视频 / 卡片原稿）**：https://cloud.tsinghua.edu.cn/d/14cf20e337684860b4bc/
@@ -23,7 +44,7 @@
 
 ---
 
-## 一、目录结构与职责归属
+## 三、目录结构与职责归属
 
 ```text
 zj-course-code/
@@ -46,9 +67,9 @@ zj-course-code/
 
 ---
 
-## 二、Git 协作指引
+## 四、Git 常用操作与上游复用
 
-### 1. 克隆与本地准备（前提：已由队长添加至 GitHub Collaborators）
+### 1. 克隆与本地准备
 
 ```bash
 git clone git@github.com:dxd1202/zj-course-code.git
@@ -62,7 +83,6 @@ cd zj-course-code
   - **技术 2（`T2a`）**：写巡线与避障直接复用 `HiwonderSDK/mecanum.py`（`MecanumChassis`）与 `HiwonderSDK/PID.py`，不必手算四轮转速；
   - **技术 3（`T2b`）**：对照 `Functions/EmptyFunc.py` 对齐 `Running.py` 五接口，参考 `ArmIK/ArmMoveIK.py` 的调用方式（严禁照抄 `ColorSorting.py` 坐标）。
 - **运行无硬件测试**：仓库已配 `pytest.ini`，在仓库根目录直接执行 `pytest` 即可，无需在业务代码里手写 `sys.path.append`。
-- **非代码同学（课件制作）**：无需安装 Git，在网页端查看 `docs/` 文档即可，PPT 原稿直接传清华云盘。
 
 ### 2. 分支约定与日常 4 步
 
@@ -92,7 +112,7 @@ git push -u origin feat/t1-patches-tools
 
 ---
 
-## 三、硬件与环境基线
+## 五、硬件与环境基线
 
 - **小车平台**：Orange Pi AI Pro（Ubuntu 22.04 aarch64，独立 Conda 环境 `masterpi` / Python 3.9）+ Hiwonder MasterPi（麦轮底盘 + 四自由度机械臂 + USB 摄像头 + I2C 超声波）
 - **隔离部署原则**：复用原装卡，部署前先检查是否已存在 `/root/thuei-1`，**严禁覆盖实验室原有目录**；课程代码放新建独立目录（如 `/root/zj-workspace`），优先通过 `PYTHONPATH` 隔离运行（仅在确认无原 `/root/thuei-1` 时才建临时软链，还车 `Z3` 删除）
