@@ -8,7 +8,7 @@
 - **新手/选岗必看（3 分钟上手卡 + 总统筹盯盘口诀）**：[docs/ROLES_QUICKSTART.md](docs/ROLES_QUICKSTART.md)
 - **共享分工与认领表（WPS 金山文档）**：https://365.kdocs.cn/l/cnBZVMQA3QAX
 - **授课资料共享云盘（清华云盘，放 PPT / 真车视频 / 卡片与大文件）**：https://cloud.tsinghua.edu.cn/d/14cf20e337684860b4bc/
-- **课程表与 8 小节教学大纲**：[docs/课程表与教学大纲.md](docs/课程表与教学大纲.md)（3 个半天共 9h，先集中理论后集中实操）
+- **课程表（2 天共 12h）**：[docs/课程表与教学大纲.md](docs/课程表与教学大纲.md)（Day 1 上午大讲座 + 后三个半天小组实操）
 - **全队备课任务书**：[docs/之江寻智_寒假实践备课任务书.md](docs/之江寻智_寒假实践备课任务书.md)
 - **软件准备与验收清单**：[docs/软件准备清单_ai.md](docs/软件准备清单_ai.md)
 - **工位 AI 提示词卡原稿**：[docs/AI提示词卡.md](docs/AI提示词卡.md)
