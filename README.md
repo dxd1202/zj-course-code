@@ -4,6 +4,7 @@
 
 ## 快速入口
 
+- **AI 协作规范（用 Agent 开发自动加载）**：[AGENTS.md](AGENTS.md)
 - **新手/选岗必看（3 分钟上手卡 + 总统筹盯盘口诀）**：[docs/ROLES_QUICKSTART.md](docs/ROLES_QUICKSTART.md)
 - **共享分工与认领表（WPS 金山文档）**：https://365.kdocs.cn/l/cnBZVMQA3QAX
 - **全队备课任务书**：[docs/之江寻智_寒假实践备课任务书.md](docs/之江寻智_寒假实践备课任务书.md)

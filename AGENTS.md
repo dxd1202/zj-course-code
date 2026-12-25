@@ -1,0 +1,92 @@
+---
+description: 清华大学自动化系「之江寻智」2027寒假实践核心组私有代码仓（zj-course-code）AI 协作规范、工程约束与安全红线
+---
+
+# zj-course-code · AI 协作开发规范（AGENTS.md）
+
+> 本文件面向所有克隆本仓库并借助 AI Agent（Antigravity / Cursor / Claude Code / Codex 等）协作开发的核心组成员。开始任何设计、编码或文档修改前，**必须先完整遵守以下约束**。
+
+---
+
+## 1. 项目一句话背景与任务边界
+
+- **项目**：清华大学自动化系 2027 寒假社会实践「之江寻智」高中生 1.5 天具身智能实操课，课程主题 **「守望核心」**（浙江嘉兴海盐秦山核电换料大修科普巡检演练，道具全为泡沫/塑料/木制模型）。
+- **学生必做 4 步**：
+  1. 主控室出发，沿 `20 mm` 哑光红线通过 S 弯（弯道半径 ≥25 cm）；
+  2. 进入辐射热点区，超声波检测 `10×10×15 cm` 黄黑泡沫障碍物，绕行并**重新捕获红线**；
+  3. 到控制棒架前停稳，机械臂抓取 `4 cm` 绿顶控制棒，垂直插入 `4.5 cm` 绿色堆芯凹槽并复位；
+  4. 沿红线返回主控室，停稳静止 3 秒。
+- **拓展挑战（选做，不占共同课时）**：
+  5. 岔路口停车，限定 ROI 判读 `20×20 cm` 蓝/绿指示灯牌（蓝=堆芯通道，绿=乏燃料通道），连续 `stable_frames`（默认 3）帧判对后选支路；判错即停车报告，**不做“自行退回”状态机**。
+
+---
+
+## 2. 开工前必读文档（先读契约，再动代码）
+
+1. [docs/T1_T2_interface_contract.md](docs/T1_T2_interface_contract.md) — **最高优先级接口契约**：明确了 `技术 1 / 技术 2 / 技术 3` 的文件归属、`Running.py` 7 号注册、`ReactorChallenge.py` 五接口签名、`task_config.yaml` 字段名、`/tmp/thuei_estop` 急停协议、`TaskLogger` CSV 字段与移动视觉调用约定。
+2. [patches/PATCH_LOG.md](patches/PATCH_LOG.md) — 上游仓库 `thuasta/thuei-2` 的 `C1–C13` 兼容补丁跟踪表。
+3. [docs/软件准备清单_ai.md](docs/软件准备清单_ai.md) — 软硬件基线、工具 `A1–A18` 与样车验收项 `T1–T14` 细则。
+4. [docs/之江寻智_寒假实践备课任务书.md](docs/之江寻智_寒假实践备课任务书.md) 与 [docs/ROLES_QUICKSTART.md](docs/ROLES_QUICKSTART.md) — 完整任务书与 5 人分工速览。
+
+---
+
+## 3. 目标硬件与运行环境基线
+
+- **主控与系统**：Orange Pi AI Pro（Ubuntu 22.04 LTS aarch64，独立 Conda 环境 `masterpi`，Python 3.9）。
+- **底盘与外设**：Hiwonder MasterPi 麦轮底盘 + 4 自由度机械臂（舵机 ID `1` 为夹爪，`3/4/5/6` 为关节）+ USB 摄像头（`/dev/video0`，640×480）+ I2C 超声波（I2C 总线 `7`，扩展板 `0x7A`、超声波 `0x77`）。
+- **通信端口**：`SSH 22`、`VNC 5901`、`MJPEG 8080`、`JSON-RPC 9030`（9030 无鉴权，仅限课堂便携路由器局域网开放）。
+- **锁定依赖**（见 [requirements.txt](requirements.txt)）：
+  - **`numpy==1.26.4`（必须 `<2`）**；
+  - `opencv-python==4.8.1.78`（不安装 `opencv-contrib-python` 或 `opencv-python-headless`）；
+  - `pandas==2.2.3`、`PyYAML==6.0.2`、`matplotlib==3.8.4`（配合 `MPLBACKEND=Agg`）、`Pillow==10.4.0`、`smbus2==0.5.0`、`OPi.GPIO==0.5.2`、`json-rpc==1.15.2`、`Werkzeug==2.3.8`。
+- **严禁写死 IP**：任何脚本或配置都不得写死各台小车 IP，须通过命令行参数或环境变量传入。
+
+---
+
+## 4. 目录归属与多人协作边界
+
+> 动手前先确认当前协作者承担的角色，**不要擅自修改其他角色负责的文件**；若确实需要修改跨模块接口或 `task_config.yaml` 字段名，必须同步更新 `docs/T1_T2_interface_contract.md` 并提醒用户在群里通知搭档。
+
+| 角色 | 任务 | 负责路径与产物 |
+|---|---|---|
+| **技术 1** | `T1`, `T5` | `patches/`（`C1–C13` 补丁放 `patches/files/` + 维护 `PATCH_LOG.md`）、`sdk-python/tools/`（`env_check.py`, `emergency_stop.py`, `rpc_task.py`, `lab_calibrate.py`, `demo_all.py`, `camera_probe.py`）、`sdk-python/common/task_logger.py` |
+| **技术 2** | `T2a`, `T6a` | `sdk-python/vision/`（`line_patrol.py`, `obstacle_avoid.py`, `status_light.py`） |
+| **技术 3** | `T2b`, `T6b` | `sdk-python/config/task_config.yaml`、`sdk-python/common/arm_actions.py`、`reference/teacher_solution/`（教师完整参考解）、`sdk-python/Functions/ReactorChallenge.py`（学生填空版骨架）、`sdk-python/tests/`（`fake_hw.py`, `test_state_machine.py`） |
+| **课件制作** | `T3`, `T7` | 4 份短讲 PPT（体积大，放共享网盘/WPS，不入 Git） |
+| **总统筹** | `T4` + 统筹 | `docs/` 协作规范与卡片电子稿、WPS 共享分工表同步、封版与还车复原核验 |
+
+---
+
+## 5. 不可触碰的工程与安全红线
+
+### 5.1 教师答案与学生包严格隔离（最高红线）
+- `reference/teacher_solution/` 存放教师完整参考解与实车标定后的真实坐标/阈值，**严禁以任何形式放进 `sdk-python/`、学生镜像或学生 U 盘**。
+- **学生版代码生成原则**：先在 `reference/teacher_solution/` 写好完整参考解并跑通模拟测试/样车验证，**再复制挖空生成 `sdk-python/Functions/ReactorChallenge.py`**。
+  - 挖空版必须完整保留：五接口（`init/start/stop/exit/run`）、每帧检查 `/tmp/thuei_estop`、状态超时保护、异常先停轮再报错、CSV 日志；
+  - 仅挖空教学核心逻辑（避障重寻线、抓放调用、拓展状态灯分支）并附清晰中文 `TODO` 提示；`sdk-python/config/task_config.yaml` 中 `pick/place/light.roi` 必须保持 `null` 占位。
+
+### 5.2 实验室硬件原样复原红线（复用原装卡 + 隔离目录）
+- 12 台借用小车复用实验室原装 TF 卡，部署与脚本设计必须遵守 **“三隔离”**：
+  1. 课程代码放在独立新建目录，**不直接覆盖破坏实验室原有代码目录**；若涉及打补丁，必须先备份 `.bak`；
+  2. Python 依赖全部装在独立 Conda 环境 `masterpi`，**绝不修改原有 `base` 环境**，不升级内核/系统/CANN/ROS；
+  3. 新增的 Wi-Fi 配置与 `~/.bashrc` 环境变量必须可逆（改 `~/.bashrc` 前留 `.bashrc.orig` 备份），方便返校执行 `Z3` 原封不动还车。
+
+### 5.3 代码级硬件安全硬约束
+1. **`tools/emergency_stop.py` 严禁初始化相机**：必须先写 `/tmp/thuei_estop` 标志文件 → 尝试 JSON-RPC `StopFunc`/`UnloadFunc`（超时 `1 s`，绝不阻塞）→ 直接循环 `Board.setMotor(1..4, 0)` 保持 `2 s`；支持 `--reset` 删除标志。
+2. **所有运行循环与主程序退出必须停轮**：`MasterPi.py` 外层加 `try/finally` 卸载玩法且四轮清零；`ReactorChallenge.run(img)` 每帧首行检查 `/tmp/thuei_estop`，遇任何异常先 `Board.setMotor(1..4, 0)` 再打印“当前状态 + 最后一行异常”，绝不长时间阻塞。
+3. **机械臂防硬掰**：`common/arm_actions.py` 严禁照抄上游 `ColorSorting.py` 的分拣坐标；每次调用 `setPitchRangeMoving` 必须检查返回 `False`（无解立刻停止并报错）；配置坐标为 `null` 时拒绝执行；机械臂仅在车辆完全停稳后动作。
+4. **单职责安全边界**：`tools/lab_calibrate.py` 只调阈值/ROI，**绝不驱动电机和机械臂**；`vision/status_light.py` 只输出判定结果，**绝不直接控车**；同一时刻只允许一个进程占用 `/dev/video0`。
+5. **单参数配置化**：速度、ROI、超声波阈值、坐标、脉宽、超时时间全部从 `config/task_config.yaml` 读取，严禁硬编码在业务逻辑里。
+
+### 5.4 明确不引入的技术与内容
+- **严禁引入**：ROS、Docker、香橙派 CANN/NPU 工具链、ArUco/二维码、`opencv-contrib-python`、`RPi.GPIO`、`rpi_ws281x`、学生机本地 Anaconda、燃料组件转运任务、以及任何历史废弃硬件方案（Arduino/ESP32/STM32/PyBullet 等）。
+- **面向学生的代码与注释**：保持大白话、结构直白易读，避免过度抽象或引入高中生难以理解的高阶语法/复杂并发框架。
+
+---
+
+## 6. Git 协作与输出规范
+
+- **分支与提交**：在各自功能分支开发（`feat/t1-patches-tools`、`feat/t2a-vision-move`、`feat/t2b-arm-reactor`、`fix/...`、`docs/...`），完成后提 PR 合入 `main`；**严禁 `git push -f` 强推 `main`**。
+- **跨平台换行符**：仓库已配置 `.gitattributes` 强制 `.sh/.py/.yaml/.md` 使用 Linux `LF` 换行符，编写 shell 脚本时确保符合 Ubuntu Bash 语法。
+- **严禁提交进 Git**：`wheels/`、`.whl`、`.img`、压缩包、视频、运行日志/CSV、路由器密码、设备真实 IP 表（`device_ips.*`）、学生姓名学号或含人脸的图片。
+- **文档与代码风格**：所有文档只保留干净的**最终版表述**，不要在正式文档中写入修订过程或“原方案/现改为”等讨论痕迹；实事求是、简洁务实。
