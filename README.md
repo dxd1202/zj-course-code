@@ -2,9 +2,20 @@
 
 清华大学自动化系 2027 寒假社会实践 **「之江寻智」** 课程方案 **「守望核心」** 专用代码仓库（仅核心组私有）。
 
-> **安全边界**：本仓库包含 `reference/teacher_solution/`（教师完整参考解与已标定参数），**严禁直接拷给学生或放进学生镜像/U 盘**。导出学生包时只打包 `sdk-python/`（不含教师参考解）与必要补丁/说明。
+## 快速入口
 
-## 目录结构（与备课任务书 `T1 / T2` 一一对应）
+- **共享分工与认领表（WPS 金山文档）**：https://365.kdocs.cn/l/ck53sfRRQGW1
+- **`T1 ↔ T2` 接口约定（开工必读）**：[docs/T1_T2_interface_contract.md](docs/T1_T2_interface_contract.md)
+- **依赖锁定清单**：[requirements.txt](requirements.txt)（Orange Pi `masterpi` 环境，`numpy==1.26.4` 必须 `<2`）
+- **本地配套文档**（在支队 `课程资料/` 目录，不入 Git）：
+  - 《之江寻智_寒假实践备课任务书.md》（任务编号 `T1–T8 / P0–P7 / S1–S4 / Z1–Z2` 与在线表一一对应）
+  - 《软件准备清单_ai.md》（补丁 `C1–C13`、工具 `A1–A18` 与样车验收项 `T1–T14` 细则）
+
+> **安全红线**：本仓库包含 `reference/teacher_solution/`（教师完整参考解与已标定参数），**严禁直接拷给学生或放进学生镜像/U 盘**。导出学生包时只打包 `sdk-python/`（不含教师参考解）与必要补丁/说明。
+
+---
+
+## 一、目录结构与任务归属
 
 ```text
 zj-course-code/
@@ -24,15 +35,80 @@ zj-course-code/
 └─ .gitignore
 ```
 
-## 并行开工前必看
+---
 
-- 专人 A（`T1`，死线 `12.28 晚`）与专人 B（`T2`，死线 `12.29 晚`）按 [docs/T1_T2_interface_contract.md](docs/T1_T2_interface_contract.md) 对齐接口后各自并行开发。
-- 硬件与环境基线：Orange Pi AI Pro（Ubuntu 22.04 aarch64，独立 Conda 环境 `masterpi` / Python 3.9），上游代码放 `/root/thuei-2`，须建软链 `/root/thuei-1 -> /root/thuei-2/thuei-1`。
-- 依赖锁定见 [requirements.txt](requirements.txt)（`numpy==1.26.4` 必须 `<2`）。
-- 端口：`SSH 22` / `VNC 5901` / `MJPEG 8080` / `JSON-RPC 9030`（仅限便携路由器局域网）。
+## 二、任务书与分工表协作流程
 
-## 协作约定
+1. **先在共享表认领**：打开 [之江寻智_寒假实践备课分工与认领表_v3](https://365.kdocs.cn/l/ck53sfRRQGW1)，在 `Sheet1` 填好姓名、下拉确定 **专人 A/B/C/D**，公共池任务去 `Sheet2` 认领。
+2. **阶段一（`12.26–12.29 晚`，无车并行）**：
+   - **专人 A（`T1`，死线 `12.28 晚`）** 与 **专人 B（`T2`，死线 `12.29 晚`）** 先对照 [docs/T1_T2_interface_contract.md](docs/T1_T2_interface_contract.md) 确认字段名和函数签名无异议，然后各自在独立分支并行开发。
+   - 如开发过程中确实要改 `task_config.yaml` 字段名、急停协议或 `ReactorChallenge.py` 接口，**必须先在群里同步对方并同步更新接口约定文档**。
+3. **阶段二（`12.30–1.14`，考试期异步接力）**：
+   - 关键代码链路：`T1 + P3` → **`T5`**（专人 A 样车 T1–T8 体检，`1.5 晚`） → **`T6`**（专人 B 跑通 4 步任务 + 录 4 段视频 + 清干净学生包，`1.9 晚`） → **`P5`**（导出金色母盘 `1.10 晚` 死线） → **`P6` 断网踩雷 & `P7` 其余 11 台车批量复制体检**。
+   - `T6` 清理学生包时，务必把已标定坐标和完整参考解留在 `reference/teacher_solution/` 或教师云盘，确认车上和学生 U 盘里**只有填空版骨架 + 占位参数**。
+4. **做完顺手更新在线表**：每完成一个任务或一个子阶段，**同步去 WPS 共享表把进度改为「已完成」**，下游任务才会自动亮绿灯 `🟢前置已完可开工`。
+5. **1.18 晚封版**：彩排（`S2`）问题清零后，在 `main` 打 Git tag（如 `v1.0-freeze`），此后**严禁临时改代码或升级系统包**，1.22–1.23 进教室只调配置参数。
 
-1. 不提交 `wheels/`、系统镜像、实拍视频、路由器密码、真实 IP 表或含个人隐私的文件。
-2. 涉及实车标定的参数只写进 `reference/teacher_solution/`（现场按真实灯光重标），`sdk-python/config/task_config.yaml` 中保持占位参数。
-3. 1.18 晚封版时打 Git tag（如 `v1.0-freeze`），便于 1.22–1.23 现场回溯。
+---
+
+## 三、Git 协作指引
+
+### 1. 首次克隆仓库（前提：已被拉进 Collaborators）
+
+```bash
+git clone git@github.com:dxd1202/zj-course-code.git
+cd zj-course-code
+```
+
+> 若提示权限不足，请找队长在 GitHub `Settings → Collaborators` 添加你的账号，并确认本机已配置 SSH key（也可改用 HTTPS 方式克隆）。
+
+### 2. 分支约定（简单够用，不搞复杂流程）
+
+- `main`：稳定主干，只放已自测通过的代码，封版前尽量不直接往 `main` 硬推半成品。
+- 功能分支命名：`feat/<任务号>-<简短英文>`，例如：
+  - 专人 A：`feat/t1-patches-tools`
+  - 专人 B：`feat/t2-reactor-challenge`
+  - 小修小补：`fix/<简短说明>`（例如 `fix/estop-timeout`）
+  - 文档更新：`docs/<简短说明>`
+
+### 3. 日常开发 4 步
+
+```bash
+# ① 开工前先拉取最新 main
+git checkout main
+git pull origin main
+
+# ② 创建或切到自己的分支
+git checkout -b feat/t1-patches-tools   # 已有该分支时去掉 -b
+
+# ③ 写完自测后检查并提交（提交前先看一眼 git status）
+git status
+git add <具体文件或目录>
+git commit -m "feat(t1): add emergency_stop.py and rpc_task.py"
+
+# ④ 推到 GitHub，在网页上提 Pull Request 合并到 main（另一位核心成员看一眼即可合并）
+git push -u origin feat/t1-patches-tools
+```
+
+### 4. Commit 消息简洁规范
+
+用 `类型(范围): 做了什么`，一眼能看懂即可：
+- `feat(t1): ...` 新增功能/工具
+- `fix(t2): ...` 修复 bug
+- `docs: ...` 修改文档或接口约定
+- `chore: ...` 目录调整、配置、忽略规则
+
+### 5. 提交前避坑清单
+
+- **绝对不要提交**：`wheels/`、`.whl`、系统镜像（`.img`）、实拍视频、运行日志/CSV、路由器密码、真实 IP 表（`device_ips.*`）、学生姓名学号等敏感信息。
+- **遇到冲突不要慌**：先 `git pull origin main` 看冲突文件，保留正确逻辑后重新 `git add` + `git commit`；不确定时直接在群里喊对方一起看 1 分钟，不要强推 `git push -f`。
+- **实车测试改动及时记录**：1.5–1.9 在 1 号样车上调出来的非秘密修复，当天推回仓库，避免只留在小车 TF 卡里丢失。
+
+---
+
+## 四、硬件与环境基线
+
+- **小车平台**：Orange Pi AI Pro（Ubuntu 22.04 aarch64，独立 Conda 环境 `masterpi` / Python 3.9）+ Hiwonder MasterPi（麦轮底盘 + 四自由度机械臂 + USB 摄像头 + I2C 超声波）
+- **路径软链**：上游代码放 `/root/thuei-2`，须建立软链 `/root/thuei-1 -> /root/thuei-2/thuei-1`
+- **通信端口**：`SSH 22` / `VNC 5901` / `MJPEG 8080` / `JSON-RPC 9030`（仅限课堂便携路由器局域网开放）
+- **IP 原则**：不提前写死各车 IP，连上活动便携路由器后实测分配并登记到 WPS 共享表 `Sheet3`
