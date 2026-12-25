@@ -1,0 +1,13 @@
+# Orange Pi AI Pro / Conda 环境 masterpi (Python 3.9) 锁定依赖
+# 注意：numpy 必须 < 2，否则 np.int0 会报错
+numpy==1.26.4
+# opencv-python 若实测需切回 4.6.0.66，请与 numpy 一并锁定并重新导出离线 wheels/
+opencv-python==4.8.1.78
+pandas==2.2.3
+PyYAML==6.0.2
+matplotlib==3.8.4
+Pillow==10.4.0
+smbus2==0.5.0
+OPi.GPIO==0.5.2
+json-rpc==1.15.2
+Werkzeug==2.3.8

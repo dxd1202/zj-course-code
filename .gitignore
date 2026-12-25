@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# 离线包与大体积二进制（不入 Git，放网盘/U盘）
+wheels/
+*.whl
+*.img
+*.img.xz
+*.iso
+*.zip
+*.tar.gz
+*.7z
+*.mp4
+*.mov
+*.avi
+
+# 运行日志与临时文件
+*.log
+*.csv
+logs/
+/tmp/
+thuei_estop
+
+# 敏感配置与现场实测信息（勿提交密码、真实 IP、个人隐私）
+.env
+*.local.yaml
+*.local.json
+secrets.*
+device_ips.*
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
