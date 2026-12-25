@@ -23,10 +23,10 @@ description: 清华大学自动化系「之江寻智」2027寒假实践核心组
 
 ## 2. 开工前必读文档（先读契约，再动代码）
 
-1. [docs/T1_T2_interface_contract.md](docs/T1_T2_interface_contract.md) — **最高优先级接口契约**：明确了 `技术 1 / 技术 2 / 技术 3` 的文件归属、`Running.py` 7 号注册、`ReactorChallenge.py` 五接口签名、`task_config.yaml` 字段名、`/tmp/thuei_estop` 急停协议、`TaskLogger` CSV 字段与移动视觉调用约定。
+1. [docs/03_技术接口约定.md](docs/03_技术接口约定.md) — **最高优先级接口契约**：明确了 `技术 1 / 技术 2 / 技术 3` 的文件归属、`Running.py` 7 号注册、`ReactorChallenge.py` 五接口签名、`task_config.yaml` 字段名、`/tmp/thuei_estop` 急停协议、`TaskLogger` CSV 字段与移动视觉调用约定。
 2. [patches/PATCH_LOG.md](patches/PATCH_LOG.md) — 上游仓库 `thuasta/thuei-2` 的 `C1–C13` 兼容补丁跟踪表。
-3. [docs/软件准备清单_ai.md](docs/软件准备清单_ai.md) — 软硬件基线、工具 `A1–A18` 与样车验收项 `T1–T14` 细则。
-4. [docs/之江寻智_寒假实践备课任务书.md](docs/之江寻智_寒假实践备课任务书.md) 与 [docs/ROLES_QUICKSTART.md](docs/ROLES_QUICKSTART.md) — 完整任务书与 5 人分工速览。
+3. [docs/04_软件准备与验收清单.md](docs/04_软件准备与验收清单.md) — 软硬件基线、工具 `A1–A18` 与样车验收项 `T1–T14` 细则。
+4. [docs/01_课程表.md](docs/01_课程表.md) 与 [docs/02_备课任务书与选岗指南.md](docs/02_备课任务书与选岗指南.md) — 课程日程、5 人分工与各阶段任务细则。
 
 ---
 
@@ -45,14 +45,14 @@ description: 清华大学自动化系「之江寻智」2027寒假实践核心组
 
 ## 4. 目录归属与多人协作边界
 
-> 动手前先确认当前协作者承担的角色，**不要擅自修改其他角色负责的文件**；若确实需要修改跨模块接口或 `task_config.yaml` 字段名，必须同步更新 `docs/T1_T2_interface_contract.md` 并提醒用户在群里通知搭档。
+> 动手前先确认当前协作者承担的角色，**不要擅自修改其他角色负责的文件**；若确实需要修改跨模块接口或 `task_config.yaml` 字段名，必须同步更新 `docs/03_技术接口约定.md` 并提醒用户在群里通知搭档。
 
 | 角色 | 任务 | 负责路径与产物 |
 |---|---|---|
 | **技术 1** | `T1`, `T5` | `patches/`（`C1–C13` 补丁放 `patches/files/` + 维护 `PATCH_LOG.md`）、`sdk-python/tools/`（`env_check.py`, `emergency_stop.py`, `rpc_task.py`, `lab_calibrate.py`, `demo_all.py`, `camera_probe.py`）、`sdk-python/common/task_logger.py` |
 | **技术 2** | `T2a`, `T6a` | `sdk-python/vision/`（`line_patrol.py`, `obstacle_avoid.py`, `status_light.py`） |
 | **技术 3** | `T2b`, `T6b` | `sdk-python/config/task_config.yaml`、`sdk-python/common/arm_actions.py`、`reference/teacher_solution/`（教师完整参考解）、`sdk-python/Functions/ReactorChallenge.py`（学生填空版骨架）、`sdk-python/tests/`（`fake_hw.py`, `test_state_machine.py`） |
-| **课件制作** | `T3`, `T7` | 按 `docs/课程表与教学大纲.md` 制作 2 场 AI 讲座 + 6 节小车实操理论 PPT（体积大，上传 [清华共享云盘](https://cloud.tsinghua.edu.cn/d/14cf20e337684860b4bc/)，不入 Git） |
+| **课件制作** | `T3`, `T7` | 按 `docs/01_课程表.md` 制作 2 场 AI 讲座 + 6 节小车实操理论 PPT（体积大，上传 [清华共享云盘](https://cloud.tsinghua.edu.cn/d/14cf20e337684860b4bc/)，不入 Git） |
 | **总统筹** | `T4` + 统筹 | `docs/` 协作规范与卡片电子稿、WPS 共享分工表同步、封版与还车复原核验 |
 
 ---
