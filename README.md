@@ -48,7 +48,7 @@ zj-course-code/
 
 ## 二、任务书与分工表协作流程
 
-1. **先在共享表认领**：打开 [ROLES_QUICKSTART.md](docs/ROLES_QUICKSTART.md) 3 分钟选岗，再到 [WPS 共享分工表](https://365.kdocs.cn/l/cnBZVMQA3QAX) 填姓名认领（课程组 5 人 = 3 技术 + 1 课件制作 + 1 总统筹；4 份 PPT 由专人统一制作，正式上课时由全队多人分工主讲；打印装袋交公共池）。
+1. **先在共享表认领**：打开 [ROLES_QUICKSTART.md](docs/ROLES_QUICKSTART.md) 3 分钟选岗，再到 [WPS 共享分工表](https://365.kdocs.cn/l/cnBZVMQA3QAX) 填姓名认领（课程组 5 人 = 3 技术 + 1 课件制作 + 1 总统筹；全套主题讲座与小车实操理论 PPT 由专人统一制作，正式上课时由全队多人分工主讲；打印装袋交公共池）。
 2. **阶段一（前期开发与筹备，`1.3 晚` 元旦假期结束前收口）**：
    - **技术 1（`T1`）**、**技术 2（`T2a`）**、**技术 3（`T2b`）** 先对照 [docs/T1_T2_interface_contract.md](docs/T1_T2_interface_contract.md) 确认字段名和函数签名，各自在独立分支并行开发（**学生版代码采用“先写完整版验证 → 再复制挖空”**）。
    - 如开发过程中要改 `task_config.yaml` 字段名、急停协议或模块签名，**必须先在群里同步并更新接口约定文档**。

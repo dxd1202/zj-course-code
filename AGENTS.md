@@ -10,7 +10,7 @@ description: 清华大学自动化系「之江寻智」2027寒假实践核心组
 
 ## 1. 项目一句话背景与任务边界
 
-- **项目**：清华大学自动化系 2027 寒假社会实践「之江寻智」高中生 1.5 天具身智能实操课，课程主题 **「守望核心」**（浙江嘉兴海盐秦山核电换料大修科普巡检演练，道具全为泡沫/塑料/木制模型）。
+- **项目**：清华大学自动化系 2027 寒假社会实践「之江寻智」高中生 2 天具身智能实践营（Day 1 上午大规模讲座 + 后三个半天小组具身智能实操课），实操主题 **「守望核心」**（浙江嘉兴海盐秦山核电换料大修科普巡检演练，道具全为泡沫/塑料/木制模型）。
 - **学生必做 4 步**：
   1. 主控室出发，沿 `20 mm` 哑光红线通过 S 弯（弯道半径 ≥25 cm）；
   2. 进入辐射热点区，超声波检测 `10×10×15 cm` 黄黑泡沫障碍物，绕行并**重新捕获红线**；
@@ -52,7 +52,7 @@ description: 清华大学自动化系「之江寻智」2027寒假实践核心组
 | **技术 1** | `T1`, `T5` | `patches/`（`C1–C13` 补丁放 `patches/files/` + 维护 `PATCH_LOG.md`）、`sdk-python/tools/`（`env_check.py`, `emergency_stop.py`, `rpc_task.py`, `lab_calibrate.py`, `demo_all.py`, `camera_probe.py`）、`sdk-python/common/task_logger.py` |
 | **技术 2** | `T2a`, `T6a` | `sdk-python/vision/`（`line_patrol.py`, `obstacle_avoid.py`, `status_light.py`） |
 | **技术 3** | `T2b`, `T6b` | `sdk-python/config/task_config.yaml`、`sdk-python/common/arm_actions.py`、`reference/teacher_solution/`（教师完整参考解）、`sdk-python/Functions/ReactorChallenge.py`（学生填空版骨架）、`sdk-python/tests/`（`fake_hw.py`, `test_state_machine.py`） |
-| **课件制作** | `T3`, `T7` | 按 `docs/课程表与教学大纲.md` 制作 8 个理论小节 PPT（体积大，上传 [清华共享云盘](https://cloud.tsinghua.edu.cn/d/14cf20e337684860b4bc/)，不入 Git） |
+| **课件制作** | `T3`, `T7` | 按 `docs/课程表与教学大纲.md` 制作 2 场 AI 讲座 + 6 节小车实操理论 PPT（体积大，上传 [清华共享云盘](https://cloud.tsinghua.edu.cn/d/14cf20e337684860b4bc/)，不入 Git） |
 | **总统筹** | `T4` + 统筹 | `docs/` 协作规范与卡片电子稿、WPS 共享分工表同步、封版与还车复原核验 |
 
 ---
