@@ -7,12 +7,13 @@
 - **共享分工与认领表（WPS 金山文档）**：https://365.kdocs.cn/l/cnBZVMQA3QAX
 - **授课资料共享云盘（清华云盘，放 PPT / 真车视频 / 卡片原稿）**：https://cloud.tsinghua.edu.cn/d/14cf20e337684860b4bc/
 - **AI 协作规范（用 Agent 打开本仓自动加载）**：[AGENTS.md](AGENTS.md)
-- **核心文档（按 `01–05` 顺序查阅）**：
+- **核心文档（按 `01–06` 顺序查阅）**：
   1. [docs/01_课程表.md](docs/01_课程表.md) — 2 天 4 半天完整课程表（对内对中学通用）
   2. [docs/02_备课任务书与选岗指南.md](docs/02_备课任务书与选岗指南.md) — 5 人选岗上手卡、总统筹盯盘口诀与全部任务细则
-  3. [docs/03_技术接口约定.md](docs/03_技术接口约定.md) — 技术 1/2/3 并行开工接口契约
+  3. [docs/03_技术接口约定.md](docs/03_技术接口约定.md) — 技术 1/2/3 并行开工接口契约（含白名单门禁同步协议）
   4. [docs/04_软件准备与验收清单.md](docs/04_软件准备与验收清单.md) — 依赖锁定、`C1–C13` 补丁、`A1–A18` 工具与 `T1–T14` 验收项
-  5. [docs/05_工位AI提示词卡.md](docs/05_工位AI提示词卡.md) — 学生工位打印卡片原稿
+  5. [docs/05_工位AI提示词卡.md](docs/05_工位AI提示词卡.md) — 学生工位打印卡片原稿（DeepSeek + Roo Code 版）
+  6. [docs/06_机房组网与VibeCoding部署指南.md](docs/06_机房组网与VibeCoding部署指南.md) — 机房组网、`VS Code Portable + Roo Code` Harness、双备份与门外场边启停台指南
 - **补丁跟踪表与依赖清单**：[patches/PATCH_LOG.md](patches/PATCH_LOG.md) ｜ [requirements.txt](requirements.txt)
 
 > **两条安全红线**：
@@ -25,7 +26,7 @@
 
 ```text
 zj-course-code/
-├─ docs/                        # 01–05 核心权威文档（纯文本 Markdown）
+├─ docs/                        # 01–06 核心权威文档（纯文本 Markdown）
 ├─ sdk-python/                  # 对应车上隔离目录中的课程增量代码
 │  ├─ tools/                    # 技术 1 (T1): 6 个运维与调试工具
 │  ├─ common/                   # 技术 1 (T1): task_logger.py  |  技术 3 (T2b): arm_actions.py
@@ -35,7 +36,7 @@ zj-course-code/
 │  └─ tests/                    # 技术 3 (T2b): test_state_machine.py + fake_hw.py
 ├─ patches/                     # 技术 1 (T1): 针对 thuasta/thuei-2 的 C1–C13 补丁与跟踪表
 ├─ reference/teacher_solution/  # 技术 3 (T2b): 教师完整参考解与实测参数（严禁外发学生）
-├─ scripts/                     # 隔离部署、打包学生包、还车清理等辅助脚本
+├─ scripts/                     # 隔离部署、sync_to_car / pull_from_car 门禁同步、导出干净学生包与还车清理脚本
 ├─ pytest.ini                   # 无硬件测试路径配置（根目录直接运行 pytest）
 ├─ requirements.txt             # 锁定 Python 依赖（numpy==1.26.4 必须 <2）
 ├─ AGENTS.md                    # AI 协作者规范

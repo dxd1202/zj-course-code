@@ -26,7 +26,7 @@ description: 清华大学自动化系「之江寻智」2027寒假实践核心组
 1. [docs/03_技术接口约定.md](docs/03_技术接口约定.md) — **最高优先级接口契约**：明确了 `技术 1 / 技术 2 / 技术 3` 的文件归属、`Running.py` 7 号注册、`ReactorChallenge.py` 五接口签名、`task_config.yaml` 字段名、`/tmp/thuei_estop` 急停协议、`TaskLogger` CSV 字段与移动视觉调用约定。
 2. [patches/PATCH_LOG.md](patches/PATCH_LOG.md) — 上游仓库 `thuasta/thuei-2` 的 `C1–C13` 兼容补丁跟踪表。
 3. [docs/04_软件准备与验收清单.md](docs/04_软件准备与验收清单.md) — 软硬件基线、工具 `A1–A18` 与样车验收项 `T1–T14` 细则。
-4. [docs/01_课程表.md](docs/01_课程表.md) 与 [docs/02_备课任务书与选岗指南.md](docs/02_备课任务书与选岗指南.md) — 课程日程、5 人分工与各阶段任务细则。
+4. [docs/01_课程表.md](docs/01_课程表.md)、[docs/02_备课任务书与选岗指南.md](docs/02_备课任务书与选岗指南.md) 与 [docs/06_机房组网与VibeCoding部署指南.md](docs/06_机房组网与VibeCoding部署指南.md) — 课程日程、5 人分工、机房 Harness 与各阶段任务细则。
 
 ### 2.1 充分复用上游 `thuei-2` 现成模块（禁止重复造轮子）
 
@@ -59,7 +59,7 @@ description: 清华大学自动化系「之江寻智」2027寒假实践核心组
 
 | 角色 | 任务 | 负责路径与产物 |
 |---|---|---|
-| **技术 1** | `T1`, `T5` | `patches/`（`C1–C13` 补丁放 `patches/files/` + 维护 `PATCH_LOG.md`）、`sdk-python/tools/`（`env_check.py`, `emergency_stop.py`, `rpc_task.py`, `lab_calibrate.py`, `demo_all.py`, `camera_probe.py`）、`sdk-python/common/task_logger.py` |
+| **技术 1** | `T1`, `T5` | `patches/`（`C1–C13` 补丁放 `patches/files/` + 维护 `PATCH_LOG.md`）、`sdk-python/tools/`（6 个运维小工具）、`sdk-python/common/task_logger.py`、`scripts/sync_to_car.py` 与 `scripts/pull_from_car.py`（机房白名单门禁同步与日志/代码拉取） |
 | **技术 2** | `T2a`, `T6a` | `sdk-python/vision/`（`line_patrol.py`, `obstacle_avoid.py`, `status_light.py`） |
 | **技术 3** | `T2b`, `T6b` | `sdk-python/config/task_config.yaml`、`sdk-python/common/arm_actions.py`、`reference/teacher_solution/`（教师完整参考解）、`sdk-python/Functions/ReactorChallenge.py`（学生填空版骨架）、`sdk-python/tests/`（`fake_hw.py`, `test_state_machine.py`） |
 | **课件制作** | `T3`, `T7` | 按 `docs/01_课程表.md` 制作 2 场 AI 讲座 + 6 节小车实操理论 PPT（体积大，上传 [清华共享云盘](https://cloud.tsinghua.edu.cn/d/14cf20e337684860b4bc/)，不入 Git） |
