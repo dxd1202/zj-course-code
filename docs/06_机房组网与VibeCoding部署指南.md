@@ -12,7 +12,7 @@
    └─ 其余 3 台电脑：原有线网（灵活协助查资料、审 Diff、记记录卡、整理复盘）
           │
           ▼  (便携路由器摆在机房门口，LAN 设冷门网段如 192.168.50.1，不买流量)
-[门外室内走廊 / 隔壁空教室：2 块 2.4×1.8 m 赛道（避开阳光直射）]
+[门外室内走廊 / 隔壁空教室：2 块 300×200 cm 赛道（走廊偏窄做 300×180 cm，避开阳光直射）]
    ├─ 12 台香橙派小车（开机自动连便携路由器，固定实测 IP）
    └─ 2 台助教笔记本（每块赛道 1 台，连便携路由器作“场边启停台”）
 ```
@@ -20,14 +20,14 @@
 ### 必备网络与外设清单（`P1` 准备）
 1. **1 台家用双频无线路由器**（AX1500–AX3000，稳带 30+ 设备、支持 MAC-IP 绑定；**不买 4G 随身 Wi-Fi 棒**；后台将 LAN 网段设为冷门段如 `192.168.50.1`，防与机房有线网撞网段）；
 2. **15 个 Win10/11 系统原生免驱 USB 无线网卡**（12 组每组 1 号机配 1 个 + 3 备用；下单前务必确认插上 Win10/11 直接出 Wi-Fi 图标，**避开弹出虚拟光驱需运行 `Setup.exe` 的假免驱**）；
-3. **12 个工位 U 盘（≥32GB）** + **2–3 个高速 TF 读卡器**。
+3. **14 个工位 U 盘（≥32GB）**（12 工位 + 2 备用）+ **2–3 个高速 TF 读卡器** + **1–2 张 64 GB 应急备用 TF 卡** + **USB 转 TTL 串口线 1–2 根**。
 
 ### 课前须向合作中学确认的 5 项条件
 1. 机房电脑操作系统为 **Windows 10 / 11**；
 2. 允许插 U 盘并将文件夹拷贝到机房本地硬盘运行；
 3. 机房有线网可访问外网且不拦截 `https://api.deepseek.com`（若需代理提前记下代理地址）；
 4. 机房防火墙放行局域网 `22`（SSH/SFTP）、`8080`（视频流）、`9030`（RPC）端口；
-5. 机房门外室内走廊或隔壁空教室可铺设 **2 块 `2.4×1.8 m` 地垫**，且无阳光直射。
+5. 机房门外室内走廊或隔壁空教室可铺设 **2 张 `300×200 cm` 哑光赛道布**（偏窄时 `300×180 cm`），请提前确认实际可用长宽且无阳光直射。
 
 ---
 
@@ -41,18 +41,19 @@
   - **`Roo Code`** 插件（界面切中文，配置 DeepSeek API Base URL，关闭危险的全自动 Auto-Approve）；
   - 默认集成终端设为 **`Command Prompt (cmd.exe)`**（绕开中学机房 PowerShell 脚本策略限制）；
   - 预置一键 Task 按钮：**「一键安检并推上小车」**、**「拉取小车最新日志/代码」**。
-- **`student-workspace/`**：干净的学生本地工作区副本（只含 `Functions/ReactorChallenge.py`、`config/task_config.yaml`、`vision/`、`tests/`、`.roo/rules/` 教学护栏规则、`.rooignore` 及内置便携 Python 文件夹 `python/`）。
+- **`student-workspace/`**：干净的学生本地工作区副本（只含 `Functions/ReactorChallenge.py`、`config/task_config.yaml`、`vision/`、`tests/`、`.roo/rules/` 教学护栏规则、`.rooignore`、**电子版 `操作与AI使用指南.md` 与 `任务与参数记录卡.md`** 及内置便携 Python 文件夹 `python/`）。
   - 便携 Python 采用官方 Embeddable Python + 预装 `paramiko`、`PyYAML`、`pytest`，脚本保持纯 `.py` 形式（**不用 PyInstaller 打包无签名 `.exe`**，防被杀软误杀）。
 - **`key.txt`**：该工位专属的 DeepSeek 子 Key（12 个工位各配 1 个独立子 Key，**结课当天在后台一键全部吊销**）。
 - **`ta_emergency/`**（仅助教应急）：`MobaXterm Home Portable`、`WCH CH340/CH343`（及 `CP210x`）串口驱动、镜像烧录工具（学生全程只用 `VS Code` + `浏览器`，无需接触 `MobaXterm`）。
 
 ### 2. 四道硬性安全护栏
-1. **文件物理白名单**：`sync_to_car.py` 只同步 `Functions/ReactorChallenge.py`、`config/task_config.yaml` 和 `vision/` 到小车隔离目录，**底层驱动 `HiwonderSDK/`、`ArmIK/`、`tools/emergency_stop.py` 物理不可篡改**；
+1. **文件物理白名单**：`sync_to_car.py` 只同步 `Functions/ReactorChallenge.py`、`config/task_config.yaml`、`vision/` 和 `任务与参数记录卡.md` 到小车隔离目录，**底层驱动 `HiwonderSDK/`、`ArmIK/`、`tools/emergency_stop.py` 物理不可篡改**；
 2. **推送前自动门禁（Push-before-Run）**：每次推代码上车前，自动在本地跑 3 秒校验（Python 语法、YAML 格式、基础车速上限 ≤50 防飞车、静态确认保留 `/tmp/thuei_estop` 急停检测与停轮兜底、可选无硬件 `pytest`），不通过直接拦截并把报错喂回 Roo Code 修复；
 3. **教学护栏规则（`.roo/rules/` + `.rooignore`）**：允许分模块协助写代码与查错，但禁止瞎编未经实测的机械臂绝对坐标，每次修改须用大白话解释改动内容与验证方式，且必须由学生人工查看红绿 Diff 后点批准（改乱可一键 Checkpoint 回滚）；
 4. **本地硬盘开发 + 双备份防还原卡**：
    - 进机房后把 `VSCode-Portable/` 和 `student-workspace/` **拷到机房本地硬盘（桌面或 D 盘）运行**，绝不直接在 U 盘里读写项目防掉盘；
-   - 每次一键推送即同步备份进**小车内存卡**（无还原卡），每天下课前再把本地代码拷回 U 盘；次日若机房桌面被还原清空，可执行 `pull_from_car.py` 2 秒从小车拉回最新代码。
+   - 每次一键推送即同步备份代码与 `任务与参数记录卡.md` 进**小车内存卡**（无还原卡），每天下课前再把本地目录拷回 U 盘；次日若机房桌面被还原清空，可执行 `pull_from_car.py` 2 秒从小车拉回最新代码与记录卡。
+   - **仅保留 2 样实体纸品**：1–12 号设备易撕编号贴纸（车身/电池/充电器/U 盘/网卡），以及每组 1 号机显示器边框 4 行小条（组号 / 本车 IP / Wi-Fi 名 / 急停命令）和门外 2 张场边 IP 简表。
 
 ---
 

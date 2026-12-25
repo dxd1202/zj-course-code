@@ -34,7 +34,7 @@
   2. [docs/02_备课任务书与选岗指南.md](docs/02_备课任务书与选岗指南.md) — 5 人选岗上手卡、总统筹盯盘口诀与全部任务细则
   3. [docs/03_技术接口约定.md](docs/03_技术接口约定.md) — 技术 1/2/3 并行开工接口契约（含白名单门禁同步协议）
   4. [docs/04_软件准备与验收清单.md](docs/04_软件准备与验收清单.md) — 依赖锁定、`C1–C13` 补丁、`A1–A18` 工具与 `T1–T14` 验收项
-  5. [docs/05_工位AI提示词卡.md](docs/05_工位AI提示词卡.md) — 学生工位打印卡片原稿（DeepSeek + Roo Code 版）
+  5. [docs/05_工位AI提示词卡.md](docs/05_工位AI提示词卡.md) — 学生端电子版 AI 提示词卡原稿（DeepSeek + Roo Code 版）
   6. [docs/06_机房组网与VibeCoding部署指南.md](docs/06_机房组网与VibeCoding部署指南.md) — 机房组网、`VS Code Portable + Roo Code` Harness、双备份与门外场边启停台指南
 - **补丁跟踪表与依赖清单**：[patches/PATCH_LOG.md](patches/PATCH_LOG.md) ｜ [requirements.txt](requirements.txt)
 
@@ -155,4 +155,4 @@ git pull origin main
 - **小车平台**：Orange Pi AI Pro（Ubuntu 22.04 aarch64，独立 Conda 环境 `masterpi` / Python 3.9）+ Hiwonder MasterPi（麦轮底盘 + 四自由度机械臂 + USB 摄像头 + I2C 超声波）
 - **隔离部署原则**：复用原装卡，部署前先检查是否已存在 `/root/thuei-1`，**严禁覆盖实验室原有目录**；课程代码放新建独立目录（如 `/root/zj-workspace`），优先通过 `PYTHONPATH` 隔离运行（仅在确认无原 `/root/thuei-1` 时才建临时软链，还车 `Z3` 删除）
 - **通信与网络**：`SSH 22` / `VNC 5901` / `MJPEG 8080` / `JSON-RPC 9030`（仅限便携路由器局域网）；不提前写死 IP，连网后实测登记至 WPS 表 `Sheet3`
-- **备课期硬件节奏**：阶段一写代码无需硬件（纯电脑 + `pytest`）；阶段二真车联调核心需要 **1 号车 + 1 套道具 + TF 读卡器 + 正式便携路由器**（单车调 `T5/T6` 可先用手机热点应急），USB 无线网卡与 U 盘只需在 `P6` 踩雷时抽测验通，详见 [docs/02_备课任务书与选岗指南.md](docs/02_备课任务书与选岗指南.md) 第二节「备课各阶段所需硬件速查」
+- **备课期硬件节奏**：阶段一写代码无需硬件（纯电脑 + `pytest`）；阶段二真车联调核心需要 **1 号车 + 红胶带与简化道具 + TF 读卡器 + 正式便携路由器**（单车调 `T5/T6` 可先用手机热点应急），待 `T6b` 定下间距且确认中学空间长宽后再定制 2 张**卷筒发货**哑光赛道喷绘布；USB 无线网卡与 U 盘在 `P6` 踩雷时抽测验通，详见 [docs/02_备课任务书与选岗指南.md](docs/02_备课任务书与选岗指南.md) 第二节「备课各阶段所需硬件速查」
