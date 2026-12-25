@@ -62,7 +62,7 @@ description: 清华大学自动化系「之江寻智」2027寒假实践核心组
 | **技术 1** | `T1`, `T5` | `patches/`（`C1–C13` 补丁放 `patches/files/` + 维护 `PATCH_LOG.md`）、`sdk-python/tools/`（6 个运维小工具）、`sdk-python/common/task_logger.py`、`scripts/sync_to_car.py` 与 `scripts/pull_from_car.py`（机房白名单门禁同步与日志/代码拉取） |
 | **技术 2** | `T2a`, `T6a` | `sdk-python/vision/`（`line_patrol.py`, `obstacle_avoid.py`, `status_light.py`） |
 | **技术 3** | `T2b`, `T6b` | `sdk-python/config/task_config.yaml`、`sdk-python/common/arm_actions.py`、`reference/teacher_solution/`（教师完整参考解）、`sdk-python/Functions/ReactorChallenge.py`（学生填空版骨架）、`sdk-python/tests/`（`fake_hw.py`, `test_state_machine.py`） |
-| **课件制作** | `T3`, `T7` | 按 `docs/01_课程表.md` 制作 2 场 AI 讲座 + 6 节小车实操理论 PPT（体积大，上传 [清华共享云盘](https://cloud.tsinghua.edu.cn/d/14cf20e337684860b4bc/)，不入 Git） |
+| **课件制作** | `T3`, `T7` | 按 `docs/00_课程总方案.md` 与 `01_课程表.md` 制作 Day 1 下午至 Day 2 下午 6 节小车实操理论 PPT（Day 1 上午讲座由对应主讲自备，不纳入备课；体积大，上传 [清华共享云盘](https://cloud.tsinghua.edu.cn/d/14cf20e337684860b4bc/)，不入 Git） |
 | **总统筹** | `T4` + 统筹 | `docs/` 协作规范与全电子版学生指南/记录卡/助教速查表、WPS 共享分工表同步、封版与还车复原核验 |
 
 ---
