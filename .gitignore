@@ -34,6 +34,10 @@ thuei_estop
 secrets.*
 device_ips.*
 
+# 本地预览生成物（如 Quarto/Pandoc 渲染的 HTML）
+*.html
+*_files/
+
 # 防止将上游仓库误克隆进本仓库内部造成嵌套 Git 仓
 thuei-2/
 
