@@ -96,7 +96,7 @@ description: 清华大学自动化系「之江寻智」2027寒假实践核心组
 
 ## 6. Git 协作与输出规范
 
-- **分支与提交**：在各自功能分支开发（`feat/t1-patches-tools`、`feat/t2a-vision-move`、`feat/t2b-arm-reactor`、`fix/...`、`docs/...`），完成后提 PR 合入 `main`；**严禁 `git push -f` 强推 `main`**。
+- **分支与提交（轻量协作）**：日常开工前先 `git pull origin main`，只改自己负责的目录，自测通过后直接 `git push origin main`；**仅在改动公共接口/他人目录或做较大改动想请搭档复核时**再拉分支（`feat/...`、`fix/...`、`docs/...`）提 PR。**严禁 `git push -f` 强推 `main`**；遇 Git 问题可多查 `README.md` 第四节速查表或直接向用户说明报错并协助安全处理。
 - **跨平台换行符**：仓库已配置 `.gitattributes` 强制 `.sh/.py/.yaml/.md` 使用 Linux `LF` 换行符，编写 shell 脚本时确保符合 Ubuntu Bash 语法。
 - **严禁提交进 Git**：`wheels/`、`.whl`、`.img`、压缩包、视频、运行日志/CSV、路由器密码、设备真实 IP 表（`device_ips.*`）、学生姓名学号或含人脸的图片。
 - **文档与代码风格**：所有文档只保留干净的**最终版表述**，不要在正式文档中写入修订过程或“原方案/现改为”等讨论痕迹；实事求是、简洁务实。
