@@ -34,6 +34,9 @@ thuei_estop
 secrets.*
 device_ips.*
 
+# 防止将上游仓库误克隆进本仓库内部造成嵌套 Git 仓
+thuei-2/
+
 # 系统与编辑器
 .DS_Store
 Thumbs.db

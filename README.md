@@ -7,6 +7,7 @@
 - **AI 协作规范（用 Agent 开发自动加载）**：[AGENTS.md](AGENTS.md)
 - **新手/选岗必看（3 分钟上手卡 + 总统筹盯盘口诀）**：[docs/ROLES_QUICKSTART.md](docs/ROLES_QUICKSTART.md)
 - **共享分工与认领表（WPS 金山文档）**：https://365.kdocs.cn/l/cnBZVMQA3QAX
+- **授课资料共享云盘（清华云盘，放 PPT / 真车视频 / 卡片与大文件）**：https://cloud.tsinghua.edu.cn/d/14cf20e337684860b4bc/
 - **全队备课任务书**：[docs/之江寻智_寒假实践备课任务书.md](docs/之江寻智_寒假实践备课任务书.md)
 - **软件准备与验收清单**：[docs/软件准备清单_ai.md](docs/软件准备清单_ai.md)
 - **工位 AI 提示词卡原稿**：[docs/AI提示词卡.md](docs/AI提示词卡.md)
@@ -60,14 +61,16 @@ zj-course-code/
 
 ## 三、Git 协作指引
 
-### 1. 首次克隆仓库（前提：已被拉进 Collaborators）
+### 1. 首次克隆仓库与参考上游代码（前提：已被拉进 Collaborators）
 
 ```bash
 git clone git@github.com:dxd1202/zj-course-code.git
 cd zj-course-code
 ```
 
-> 若提示权限不足，请找队长在 GitHub `Settings → Collaborators` 添加你的账号，并确认本机已配置 SSH key（也可改用 HTTPS 方式克隆）。
+> - 若提示权限不足，请找队长在 GitHub `Settings → Collaborators` 添加你的账号，并确认本机已配置 SSH key（也可改用 HTTPS 方式克隆）。
+> - **参考上游代码 `thuasta/thuei-2`**：如需对照原仓库代码修补丁或看接口，请克隆到本仓库**外部的同级目录**（如 `../thuei-2`，地址 `https://github.com/thuasta/thuei-2`），不要克隆进 `zj-course-code/` 内部；修改后的上游文件按原相对路径拷贝进 `patches/files/`。
+> - **运行无硬件测试**：仓库已配置 `pytest.ini`（自动将 `sdk-python` 加入 `pythonpath`），在仓库根目录直接执行 `pytest` 即可，无需在各文件中手写 `sys.path.append`。
 
 ### 2. 分支约定（简单够用，不搞复杂流程）
 
@@ -119,6 +122,6 @@ git push -u origin feat/t1-patches-tools
 ## 四、硬件与环境基线
 
 - **小车平台**：Orange Pi AI Pro（Ubuntu 22.04 aarch64，独立 Conda 环境 `masterpi` / Python 3.9）+ Hiwonder MasterPi（麦轮底盘 + 四自由度机械臂 + USB 摄像头 + I2C 超声波）
-- **路径软链**：上游代码放 `/root/thuei-2`，须建立软链 `/root/thuei-1 -> /root/thuei-2/thuei-1`
+- **隔离目录与还车原则**：复用实验室原装 TF 卡，部署前先检查原卡是否已存在 `/root/thuei-1`，**严禁覆盖实验室原有目录**；课程代码与补丁统一放在新建独立目录（如 `/root/zj-workspace`），启动时优先通过 `PYTHONPATH` 隔离运行（仅在确认原卡不存在 `/root/thuei-1` 时才可建临时软链，且返校 `Z3` 时删除）。
 - **通信端口**：`SSH 22` / `VNC 5901` / `MJPEG 8080` / `JSON-RPC 9030`（仅限课堂便携路由器局域网开放）
 - **IP 原则**：不提前写死各车 IP，连上活动便携路由器后实测分配并登记到 WPS 共享表 `Sheet3`

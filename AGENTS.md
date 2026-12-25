@@ -52,7 +52,7 @@ description: 清华大学自动化系「之江寻智」2027寒假实践核心组
 | **技术 1** | `T1`, `T5` | `patches/`（`C1–C13` 补丁放 `patches/files/` + 维护 `PATCH_LOG.md`）、`sdk-python/tools/`（`env_check.py`, `emergency_stop.py`, `rpc_task.py`, `lab_calibrate.py`, `demo_all.py`, `camera_probe.py`）、`sdk-python/common/task_logger.py` |
 | **技术 2** | `T2a`, `T6a` | `sdk-python/vision/`（`line_patrol.py`, `obstacle_avoid.py`, `status_light.py`） |
 | **技术 3** | `T2b`, `T6b` | `sdk-python/config/task_config.yaml`、`sdk-python/common/arm_actions.py`、`reference/teacher_solution/`（教师完整参考解）、`sdk-python/Functions/ReactorChallenge.py`（学生填空版骨架）、`sdk-python/tests/`（`fake_hw.py`, `test_state_machine.py`） |
-| **课件制作** | `T3`, `T7` | 4 份短讲 PPT（体积大，放共享网盘/WPS，不入 Git） |
+| **课件制作** | `T3`, `T7` | 4 份短讲 PPT（体积大，上传 [清华共享云盘](https://cloud.tsinghua.edu.cn/d/14cf20e337684860b4bc/)，不入 Git） |
 | **总统筹** | `T4` + 统筹 | `docs/` 协作规范与卡片电子稿、WPS 共享分工表同步、封版与还车复原核验 |
 
 ---
@@ -67,7 +67,7 @@ description: 清华大学自动化系「之江寻智」2027寒假实践核心组
 
 ### 5.2 实验室硬件原样复原红线（复用原装卡 + 隔离目录）
 - 12 台借用小车复用实验室原装 TF 卡，部署与脚本设计必须遵守 **“三隔离”**：
-  1. 课程代码放在独立新建目录，**不直接覆盖破坏实验室原有代码目录**；若涉及打补丁，必须先备份 `.bak`；
+  1. 课程代码放在独立新建目录（如 `/root/zj-workspace`），部署前先检查原卡是否已有 `/root/thuei-1`，**严禁覆盖实验室原有代码目录**；启动时优先通过 `PYTHONPATH` 指向独立目录（仅在确认原卡不存在 `/root/thuei-1` 时才建临时软链，还车 `Z3` 删除）；若涉及打补丁，必须先备份 `.bak`；
   2. Python 依赖全部装在独立 Conda 环境 `masterpi`，**绝不修改原有 `base` 环境**，不升级内核/系统/CANN/ROS；
   3. 新增的 Wi-Fi 配置与 `~/.bashrc` 环境变量必须可逆（改 `~/.bashrc` 前留 `.bashrc.orig` 备份），方便返校执行 `Z3` 原封不动还车。
 
