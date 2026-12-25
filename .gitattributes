@@ -1,0 +1,10 @@
+# 统一文本文件换行符为 LF，防止 Windows CRLF 导致香橙派 Ubuntu 上 .sh 脚本报 /bin/bash^M 错误
+* text=auto eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.patch text eol=lf

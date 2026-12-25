@@ -5,11 +5,14 @@
 ## 快速入口
 
 - **共享分工与认领表（WPS 金山文档）**：https://365.kdocs.cn/l/ck53sfRRQGW1
+- **全队备课任务书**：[docs/之江寻智_寒假实践备课任务书.md](docs/之江寻智_寒假实践备课任务书.md)
+- **软件准备与验收清单**：[docs/软件准备清单_ai.md](docs/软件准备清单_ai.md)
+- **工位 AI 提示词卡原稿**：[docs/AI提示词卡.md](docs/AI提示词卡.md)
 - **`T1 ↔ T2` 接口约定（开工必读）**：[docs/T1_T2_interface_contract.md](docs/T1_T2_interface_contract.md)
+- **补丁 `C1–C13` 跟踪表**：[patches/PATCH_LOG.md](patches/PATCH_LOG.md)
 - **依赖锁定清单**：[requirements.txt](requirements.txt)（Orange Pi `masterpi` 环境，`numpy==1.26.4` 必须 `<2`）
-- **本地配套文档**（在支队 `课程资料/` 目录，不入 Git）：
-  - 《之江寻智_寒假实践备课任务书.md》（任务编号 `T1–T8 / P0–P7 / S1–S4 / Z1–Z2` 与在线表一一对应）
-  - 《软件准备清单_ai.md》（补丁 `C1–C13`、工具 `A1–A18` 与样车验收项 `T1–T14` 细则）
+
+> 大体积 PDF / PPT / docx 原稿继续放本地 `课程资料/` 或网盘，不入 Git；纯文本 `.md` 规范统一以本仓库 `docs/` 为准。
 
 > **安全红线**：本仓库包含 `reference/teacher_solution/`（教师完整参考解与已标定参数），**严禁直接拷给学生或放进学生镜像/U 盘**。导出学生包时只打包 `sdk-python/`（不含教师参考解）与必要补丁/说明。
 
@@ -103,6 +106,8 @@ git push -u origin feat/t1-patches-tools
 - **绝对不要提交**：`wheels/`、`.whl`、系统镜像（`.img`）、实拍视频、运行日志/CSV、路由器密码、真实 IP 表（`device_ips.*`）、学生姓名学号等敏感信息。
 - **遇到冲突不要慌**：先 `git pull origin main` 看冲突文件，保留正确逻辑后重新 `git add` + `git commit`；不确定时直接在群里喊对方一起看 1 分钟，不要强推 `git push -f`。
 - **实车测试改动及时记录**：1.5–1.9 在 1 号样车上调出来的非秘密修复，当天推回仓库，避免只留在小车 TF 卡里丢失。
+- **换行符已统一**：仓库根目录已配 `.gitattributes`，强制 `.sh/.py/.yaml/.md` 使用 Linux `LF` 换行符，防止 Windows 提交的脚本在香橙派 Ubuntu 上报 `/bin/bash^M` 错误。
+- **PR 自动带检查单**：在 GitHub 提 Pull Request 时会自动加载 `.github/pull_request_template.md`，合并前花 10 秒逐项打勾即可。
 
 ---
 
