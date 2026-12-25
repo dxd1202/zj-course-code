@@ -9,7 +9,7 @@
 - **全队备课任务书**：[docs/之江寻智_寒假实践备课任务书.md](docs/之江寻智_寒假实践备课任务书.md)
 - **软件准备与验收清单**：[docs/软件准备清单_ai.md](docs/软件准备清单_ai.md)
 - **工位 AI 提示词卡原稿**：[docs/AI提示词卡.md](docs/AI提示词卡.md)
-- **`T1 ↔ T2` 接口约定（开工必读）**：[docs/T1_T2_interface_contract.md](docs/T1_T2_interface_contract.md)
+- **技术接口约定（开工必读）**：[docs/T1_T2_interface_contract.md](docs/T1_T2_interface_contract.md)
 - **补丁 `C1–C13` 跟踪表**：[patches/PATCH_LOG.md](patches/PATCH_LOG.md)
 - **依赖锁定清单**：[requirements.txt](requirements.txt)（Orange Pi `masterpi` 环境，`numpy==1.26.4` 必须 `<2`）
 
@@ -36,7 +36,7 @@ zj-course-code/
 ├─ reference/
 │  └─ teacher_solution/         # 技术 3 (T2b): 教师完整参考解与实测参数（严禁外发学生）
 ├─ scripts/                     # 隔离部署、应用补丁、导出干净学生包等辅助脚本
-├─ docs/                        # 3 分钟选岗上手卡、友好版任务书、技术接口约定、软件准备清单
+├─ docs/                        # 3 分钟选岗上手卡、备课任务书、技术接口约定、软件准备清单
 ├─ requirements.txt             # 锁死的 Python 依赖版本（masterpi Conda 环境）
 └─ .gitignore
 ```
@@ -45,7 +45,7 @@ zj-course-code/
 
 ## 二、任务书与分工表协作流程
 
-1. **先在共享表认领**：打开 [ROLES_QUICKSTART.md](docs/ROLES_QUICKSTART.md) 3 分钟选岗，再到 [WPS 共享分工表](https://365.kdocs.cn/l/ck53sfRRQGW1) 填姓名认领（课程组 5 人 = 3 技术 + 1 课件制作 + 1 总统筹兼物料/培训；**PPT 制作人与课堂主讲人解耦**，正式上课时全队多人分工主讲；打印装袋交公共池）。
+1. **先在共享表认领**：打开 [ROLES_QUICKSTART.md](docs/ROLES_QUICKSTART.md) 3 分钟选岗，再到 [WPS 共享分工表](https://365.kdocs.cn/l/ck53sfRRQGW1) 填姓名认领（课程组 5 人 = 3 技术 + 1 课件制作 + 1 总统筹；4 份 PPT 由专人统一制作，正式上课时由全队多人分工主讲；打印装袋交公共池）。
 2. **阶段一（无车并行）**：
    - **技术 1（`T1`）**、**技术 2（`T2a`）**、**技术 3（`T2b`）** 先对照 [docs/T1_T2_interface_contract.md](docs/T1_T2_interface_contract.md) 确认字段名和函数签名，各自在独立分支并行开发（**学生版代码采用“先写完整版验证 → 再复制挖空”**）。
    - 如开发过程中要改 `task_config.yaml` 字段名、急停协议或模块签名，**必须先在群里同步并更新接口约定文档**。
