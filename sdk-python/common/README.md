@@ -1,0 +1,4 @@
+# sdk-python/common/
+
+- `task_logger.py`（**T1 · 专人 A**，A12）— 运行 CSV 日志记录器（`t,run_id,state,line_cx,sonar_cm,light,action,result,note`）
+- `arm_actions.py`（**T2 · 专人 B**，A11）— 数据驱动机械臂封装（`home()` / `gripper()` / `move_to_pose()` / `pick_and_place()`，检查 `setPitchRangeMoving` 返回值；坐标为 `null` 拒绝执行）
