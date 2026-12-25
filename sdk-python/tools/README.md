@@ -1,4 +1,4 @@
-# sdk-python/tools/（T1 · 专人 A）
+# sdk-python/tools/（技术 1 · T1）
 
 存放 6 个必需的现场运维与调试工具（对应车上 `/root/thuei-1/sdk-python/tools/`）：
 

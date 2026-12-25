@@ -1,4 +1,4 @@
-# patches/（T1 · 专人 A）
+# patches/（技术 1 · T1）
 
 存放针对上游仓库 `thuasta/thuei-2` 的必修补丁（`C1–C13`）。
 

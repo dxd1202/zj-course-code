@@ -25,18 +25,18 @@
 
 ```text
 zj-course-code/
-├─ sdk-python/                  # 对应车上 /root/thuei-1/sdk-python/ 增量覆盖层
-│  ├─ tools/                    # T1 (专人A): env_check / emergency_stop / rpc_task / lab_calibrate / demo_all / camera_probe
-│  ├─ common/                   # T1 (专人A): task_logger.py  |  T2 (专人B): arm_actions.py
-│  ├─ config/                   # T2 (专人B): task_config.yaml（占位参数）
-│  ├─ Functions/                # T2 (专人B): ReactorChallenge.py（学生填空版骨架）
-│  ├─ vision/                   # T2 (专人B): status_light.py（拓展挑战模块）
-│  └─ tests/                    # T2 (专人B): test_state_machine.py + fake_hw.py（无硬件模拟测试）
-├─ patches/                     # T1 (专人A): 针对 thuasta/thuei-2 的 C1–C13 兼容补丁
+├─ sdk-python/                  # 对应车上隔离目录中的课程增量代码
+│  ├─ tools/                    # 技术 1 (T1): env_check / emergency_stop / rpc_task / lab_calibrate / demo_all / camera_probe
+│  ├─ common/                   # 技术 1 (T1): task_logger.py  |  技术 3 (T2b): arm_actions.py
+│  ├─ vision/                   # 技术 2 (T2a): line_patrol / obstacle_avoid / status_light（拓展）
+│  ├─ config/                   # 技术 3 (T2b): task_config.yaml（占位参数）
+│  ├─ Functions/                # 技术 3 (T2b): ReactorChallenge.py（由完整版挖空生成的学生填空版）
+│  └─ tests/                    # 技术 3 (T2b): test_state_machine.py + fake_hw.py（无硬件模拟测试）
+├─ patches/                     # 技术 1 (T1): 针对 thuasta/thuei-2 的 C1–C13 兼容补丁与跟踪表
 ├─ reference/
-│  └─ teacher_solution/         # T2 (专人B): 教师完整参考解与实测参数（严禁外发学生）
-├─ scripts/                     # 部署软链、应用补丁、导出干净学生包等辅助脚本
-├─ docs/                        # T1↔T2 接口约定、样车体检记录、排错速查（纯文本 Markdown）
+│  └─ teacher_solution/         # 技术 3 (T2b): 教师完整参考解与实测参数（严禁外发学生）
+├─ scripts/                     # 隔离部署、应用补丁、导出干净学生包等辅助脚本
+├─ docs/                        # 3 分钟选岗上手卡、友好版任务书、技术接口约定、软件准备清单
 ├─ requirements.txt             # 锁死的 Python 依赖版本（masterpi Conda 环境）
 └─ .gitignore
 ```
@@ -45,13 +45,13 @@ zj-course-code/
 
 ## 二、任务书与分工表协作流程
 
-1. **先在共享表认领**：打开 [之江寻智_寒假实践备课分工与认领表_v3](https://365.kdocs.cn/l/ck53sfRRQGW1)，在 `Sheet1` 填好姓名、下拉确定 **专人 A/B/C/D**，公共池任务去 `Sheet2` 认领。
-2. **阶段一（`12.26–12.29 晚`，无车并行）**：
-   - **专人 A（`T1`，死线 `12.28 晚`）** 与 **专人 B（`T2`，死线 `12.29 晚`）** 先对照 [docs/T1_T2_interface_contract.md](docs/T1_T2_interface_contract.md) 确认字段名和函数签名无异议，然后各自在独立分支并行开发。
-   - 如开发过程中确实要改 `task_config.yaml` 字段名、急停协议或 `ReactorChallenge.py` 接口，**必须先在群里同步对方并同步更新接口约定文档**。
-3. **阶段二（`12.30–1.14`，考试期异步接力）**：
-   - 关键代码链路：`T1 + P3` → **`T5`**（专人 A 样车 T1–T8 体检，`1.5 晚`） → **`T6`**（专人 B 跑通 4 步任务 + 录 4 段视频 + 清干净学生包，`1.9 晚`） → **`P5`**（导出金色母盘 `1.10 晚` 死线） → **`P6` 断网踩雷 & `P7` 其余 11 台车批量复制体检**。
-   - `T6` 清理学生包时，务必把已标定坐标和完整参考解留在 `reference/teacher_solution/` 或教师云盘，确认车上和学生 U 盘里**只有填空版骨架 + 占位参数**。
+1. **先在共享表认领**：打开 [ROLES_QUICKSTART.md](docs/ROLES_QUICKSTART.md) 3 分钟选岗，再到 [WPS 共享分工表](https://365.kdocs.cn/l/ck53sfRRQGW1) 填姓名认领（课程组 5 人 = 3 技术 + 1 课件制作 + 1 总统筹兼物料/培训；**PPT 制作人与课堂主讲人解耦**，正式上课时全队多人分工主讲；打印装袋交公共池）。
+2. **阶段一（无车并行）**：
+   - **技术 1（`T1`）**、**技术 2（`T2a`）**、**技术 3（`T2b`）** 先对照 [docs/T1_T2_interface_contract.md](docs/T1_T2_interface_contract.md) 确认字段名和函数签名，各自在独立分支并行开发（**学生版代码采用“先写完整版验证 → 再复制挖空”**）。
+   - 如开发过程中要改 `task_config.yaml` 字段名、急停协议或模块签名，**必须先在群里同步并更新接口约定文档**。
+3. **阶段二（考试期异步接力）**：
+   - 关键代码链路：`T1 + P3` → **`T5`**（技术 1 样车体检） → **`T6a`**（技术 2 调通移动视觉） → **`T6b`**（技术 3 调通机械臂全流程 + 录 4 段视频 + 同步挖空清理学生包） → **`P5`**（固化纯净学生包与 U 盘） → **`P6` 断网踩雷 & `P7` 其余 11 台车批量部署体检**。
+   - `T6b` 清理学生包时，务必把已标定坐标和完整参考解留在 `reference/teacher_solution/` 或教师云盘，确认车上和学生 U 盘里**只有填空版骨架 + 占位参数**。
 4. **做完顺手更新在线表**：每完成一个任务或一个子阶段，**同步去 WPS 共享表把进度改为「已完成」**，下游任务才会自动亮绿灯 `🟢前置已完可开工`。
 5. **出发前封版**：彩排（`S2`）问题清零后，在 `main` 打 Git tag（如 `v1.0-freeze`），此后**严禁临时改代码或升级系统包**，进教室后只调配置参数。
 
@@ -72,8 +72,9 @@ cd zj-course-code
 
 - `main`：稳定主干，只放已自测通过的代码，封版前尽量不直接往 `main` 硬推半成品。
 - 功能分支命名：`feat/<任务号>-<简短英文>`，例如：
-  - 专人 A：`feat/t1-patches-tools`
-  - 专人 B：`feat/t2-reactor-challenge`
+  - 技术 1：`feat/t1-patches-tools`
+  - 技术 2：`feat/t2a-vision-move`
+  - 技术 3：`feat/t2b-arm-reactor`
   - 小修小补：`fix/<简短说明>`（例如 `fix/estop-timeout`）
   - 文档更新：`docs/<简短说明>`
 

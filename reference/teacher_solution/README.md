@@ -1,4 +1,4 @@
-# reference/teacher_solution/（T2 · 专人 B）
+# reference/teacher_solution/（技术 3 · T2b）
 
 **仅核心组私有，严禁放入学生镜像或学生 U 盘。**
 

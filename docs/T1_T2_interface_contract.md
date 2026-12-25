@@ -1,20 +1,23 @@
-# T1 ↔ T2 接口约定（专人 A 与专人 B 并行开工基线）
+# 技术 1 / 技术 2 / 技术 3 接口约定（并行开工基线）
 
-> 依据：《之江寻智_寒假实践备课任务书》阶段一 `T1` / `T2` 及《软件准备清单_ai.md》第 4、5 节。  
-> **原则**：A 与 B 按本约定各自并行开发，互不等待；如需改字段名或函数签名，先在群里同步并更新本文档。
+> 依据：《之江寻智_寒假实践备课任务书》阶段一 `T1 / T2a / T2b` 及《软件准备清单_ai.md》第 4、5 节。  
+> **原则**：三位技术专人按本约定各自在独立分支并行开发，互不干等；如需改字段名或函数签名，先在群里同步并更新本文档。
 
 ---
 
 ## 1. 文件归属分工
 
-| 负责人 | 任务 | 死线 | 负责文件 |
+| 负责人 | 任务 | 参考节点 | 负责文件 |
 |---|---|---|---|
-| **专人 A** | `T1` | `12.28 晚` | `patches/`（C1–C13 补丁）、`sdk-python/tools/env_check.py`、`sdk-python/tools/emergency_stop.py`、`sdk-python/tools/rpc_task.py`、`sdk-python/tools/lab_calibrate.py`、`sdk-python/tools/demo_all.py`、`sdk-python/tools/camera_probe.py`、`sdk-python/common/task_logger.py` |
-| **专人 B** | `T2` | `12.29 晚` | `sdk-python/config/task_config.yaml`、`sdk-python/common/arm_actions.py`、`sdk-python/Functions/ReactorChallenge.py`（学生填空版）、`sdk-python/vision/status_light.py`（拓展）、`sdk-python/tests/test_state_machine.py`、`sdk-python/tests/fake_hw.py`、`reference/teacher_solution/`（教师参考解） |
+| **技术 1** | `T1` | `12.28 晚` | `patches/`（C1–C13 补丁）、`sdk-python/tools/env_check.py`、`sdk-python/tools/emergency_stop.py`、`sdk-python/tools/rpc_task.py`、`sdk-python/tools/lab_calibrate.py`、`sdk-python/tools/demo_all.py`、`sdk-python/tools/camera_probe.py`、`sdk-python/common/task_logger.py` |
+| **技术 2** | `T2a` | `12.29 晚` | `sdk-python/vision/line_patrol.py`（红线中心计算与巡线控制辅助）、`sdk-python/vision/obstacle_avoid.py`（超声波避障与重新寻线辅助）、`sdk-python/vision/status_light.py`（拓展：限定 ROI 蓝/绿灯牌判读） |
+| **技术 3** | `T2b` | `12.29 晚` | `sdk-python/config/task_config.yaml`、`sdk-python/common/arm_actions.py`、`reference/teacher_solution/`（先写完整参考解）、`sdk-python/Functions/ReactorChallenge.py`（由完整版复制挖空生成的学生填空版）、`sdk-python/tests/fake_hw.py`、`sdk-python/tests/test_state_machine.py` |
+
+> **学生版生成方式**：技术 3 **先写好教师完整参考解**（`reference/teacher_solution/`），在模拟测试和 1 号样车上验证跑通后，**再复制挖空成学生填空版**（`sdk-python/Functions/ReactorChallenge.py`），确保底层安全框架完整、接口 100% 一致且难度可控。
 
 ---
 
-## 2. `Running.py` 任务注册约定
+## 2. `Running.py` 任务注册约定（技术 1 ↔ 技术 3）
 
 - 在 `Running.py`（补丁 `C7`）中注册 **7 号任务**：
   ```python
@@ -25,7 +28,7 @@
 
 ---
 
-## 3. `Functions/ReactorChallenge.py` 五个标准函数签名
+## 3. `Functions/ReactorChallenge.py` 五个标准函数签名（技术 1 ↔ 技术 3）
 
 ```python
 def init() -> None:
@@ -54,7 +57,15 @@ def run(img):
 
 ---
 
-## 4. `config/task_config.yaml` 字段名约定
+## 4. 移动视觉模块最小调用约定（技术 2 ↔ 技术 3）
+
+- `vision/line_patrol.py`：提供无状态或轻量函数，输入 `(img, line_cfg, lab_cfg)`，返回 `(found: bool, line_cx: float | None, annotated_img)`，便于主状态机记录 `line_cx` 到日志并计算转向；
+- `vision/obstacle_avoid.py`：提供避障与重寻线步进辅助（不长时间 `time.sleep` 阻塞主循环，由状态机逐帧步进并受 `timeouts.state_sec` 保护）；
+- `vision/status_light.py`：输入 `(img, light_cfg, lab_cfg)`，内部维护连续帧计数，仅当连续 `stable_frames` 帧一致时返回 `"blue"` 或 `"green"`，否则返回 `None`（**只输出结果，不直接控车**）。
+
+---
+
+## 5. `config/task_config.yaml` 字段名约定（三方共享）
 
 > 严禁在业务代码里写死参数；所有占位默认值如下（**非实车标定值**）。
 
@@ -90,35 +101,21 @@ logging:
 
 ---
 
-## 5. 软件急停标志约定（`tools/emergency_stop.py` ↔ `ReactorChallenge.py`）
+## 6. 软件急停标志约定（`tools/emergency_stop.py` ↔ `ReactorChallenge.py`）
 
 - 急停标志文件路径：`/tmp/thuei_estop`
-- `tools/emergency_stop.py` 执行时：
-  1. **不初始化相机**；
-  2. 创建 `/tmp/thuei_estop`；
-  3. 尝试 RPC `StopFunc` → `UnloadFunc`（超时 `1 s`，不阻塞）；
-  4. 直接 `Board.setMotor(1..4, 0)` 循环保持 `2 s`。
-- `tools/emergency_stop.py --reset`：删除 `/tmp/thuei_estop`。
+- `tools/emergency_stop.py` 执行时：**不初始化相机** → 创建 `/tmp/thuei_estop` → 尝试 RPC `StopFunc` → `UnloadFunc`（超时 `1 s`，不阻塞）→ 直接 `Board.setMotor(1..4, 0)` 循环保持 `2 s`；`--reset` 删除该标志。
 - `ReactorChallenge.run(img)` 每帧先检查 `os.path.exists("/tmp/thuei_estop")`，存在则停轮并保持 `STOP`。
 
 ---
 
-## 6. 日志字段约定（`common/task_logger.py`）
+## 7. 日志与阈值文件约定
 
-- CSV 表头固定为：
-  ```text
-  t,run_id,state,line_cx,sonar_cm,light,action,result,note
-  ```
-- 最小调用接口（供 `T2` 直接调用）：
+- `common/task_logger.py` CSV 表头固定为：`t,run_id,state,line_cx,sonar_cm,light,action,result,note`
   ```python
   class TaskLogger:
       def __init__(self, log_dir: str = "logs", run_id: str | None = None, enabled: bool = True): ...
       def log(self, state: str, line_cx=None, sonar_cm=None, light="", action="", result="", note="") -> None: ...
       def close(self) -> None: ...
   ```
-
----
-
-## 7. 颜色阈值文件约定
-
-- `tools/lab_calibrate.py` 保存与读取的 LAB 阈值文件沿用仓库 `lab_config.yaml`（路径 `/root/thuei-1/sdk-python/lab_config.yaml` 或相对覆盖层路径），不驱动电机和机械臂。
+- `tools/lab_calibrate.py` 保存与读取的 LAB 阈值沿用 `lab_config.yaml`，不驱动电机和机械臂。
