@@ -48,7 +48,7 @@ description: 清华大学自动化系「之江寻智」2027寒假实践核心组
   - 幻尔 MasterPi 官方文档：https://docs.hiwonder.com/projects/MasterPi/en/latest/ ｜ Wiki：https://wiki.hiwonder.com/projects/MasterPi/en/latest/ （注：原厂标配树莓派，本车主板替换为香橙派 AIpro，驱动与 I2C 总线 7 以 `thuasta/thuei-2` 为准）
   - 香橙派 Orange Pi AIpro 官方资料与用户手册：http://www.orangepi.cn/html/hardWare/computerAndMicrocontrollers/service-and-support/Orange-Pi-AIpro.html ｜ 昇腾社区：https://www.hiascend.com/
   - 清华自动化系适配仓库：https://github.com/thuasta/thuei-2
-- **通信端口**：`SSH 22`、`VNC 5901`、`MJPEG 8080`、`JSON-RPC 9030`（9030 无鉴权，仅限课堂便携路由器局域网开放）。
+- **通信端口**：`SSH 22`、`MJPEG 8080`、`JSON-RPC 9030`（9030 无鉴权，仅限课堂便携路由器局域网开放；全程免装 VNC，不依赖 `5901`）。
 - **锁定依赖**（见 [requirements.txt](requirements.txt)）：
   - **`numpy==1.26.4`（必须 `<2`）**；
   - `opencv-python==4.8.1.78`（不安装 `opencv-contrib-python` 或 `opencv-python-headless`）；
@@ -81,7 +81,7 @@ description: 清华大学自动化系「之江寻智」2027寒假实践核心组
 
 ### 5.2 实验室硬件原样复原红线（复用原装卡 + 隔离目录）
 - 12 台借用小车复用实验室原装 TF 卡，部署与脚本设计必须遵守 **“三隔离”**：
-  1. 课程代码放在独立新建目录（如 `/root/zj-workspace`），部署前先检查原卡是否已有 `/root/thuei-1`，**严禁覆盖实验室原有代码目录**；启动时优先通过 `PYTHONPATH` 指向独立目录（仅在确认原卡不存在 `/root/thuei-1` 时才建临时软链，还车 `Z3` 删除）；若涉及打补丁，必须先备份 `.bak`；
+  1. 课程代码放在独立新建目录（如 `/root/zj-workspace`），部署前先检查原卡是否已有 `/root/thuei-1`，**严禁覆盖实验室原有代码目录**；`yaml_handle.py` 与 `CameraCalibration/CalibrationConfig.py` 必须改为基于 `__file__` 的相对路径（防止读写到实验室原 `/root/thuei-1`），启动时通过 `PYTHONPATH` 指向独立目录；若涉及打补丁，必须先备份 `.bak`；
   2. Python 依赖全部装在独立 Conda 环境 `masterpi`，**绝不修改原有 `base` 环境**，不升级内核/系统/CANN/ROS；
   3. 新增的 Wi-Fi 配置与 `~/.bashrc` 环境变量必须可逆（改 `~/.bashrc` 前留 `.bashrc.orig` 备份），方便返校执行 `Z3` 原封不动还车。
 
