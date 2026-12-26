@@ -152,7 +152,11 @@ git pull origin main
 
 ## 五、硬件与环境基线
 
-- **小车平台**：Orange Pi AI Pro（Ubuntu 22.04 aarch64，独立 Conda 环境 `masterpi` / Python 3.9）+ Hiwonder MasterPi（麦轮底盘 + 四自由度机械臂 + USB 摄像头 + I2C 超声波）
+- **小车平台与型号**：主控板 **香橙派 Orange Pi AIpro（20T）**（Ubuntu 22.04 aarch64，独立 Conda 环境 `masterpi` / Python 3.9）+ 车体 **幻尔 Hiwonder MasterPi**（麦轮底盘 + 5 舵机机械臂 + USB 摄像头 + I2C 超声波；香橙派与扩展板间通过引脚 3/5/6 的 3 根公对母杜邦线通信，正常上电为香橙派亮 2 个黄灯 + 扩展板亮红灯）
+- **官方与上游技术文档**：
+  - 幻尔 MasterPi 官方文档：https://docs.hiwonder.com/projects/MasterPi/en/latest/ ｜ Wiki：https://wiki.hiwonder.com/projects/MasterPi/en/latest/ （原厂配树莓派，驱动与 I2C 总线 7 以 `thuasta/thuei-2` 适配为准）
+  - 香橙派 Orange Pi AIpro 官方资料：http://www.orangepi.cn/html/hardWare/computerAndMicrocontrollers/service-and-support/Orange-Pi-AIpro.html ｜ 昇腾社区：https://www.hiascend.com/
+  - 清华自动化系适配仓库（含全套中文培训文档）：https://github.com/thuasta/thuei-2
 - **隔离部署原则**：复用原装卡，部署前先检查是否已存在 `/root/thuei-1`，**严禁覆盖实验室原有目录**；课程代码放新建独立目录（如 `/root/zj-workspace`），优先通过 `PYTHONPATH` 隔离运行（仅在确认无原 `/root/thuei-1` 时才建临时软链，还车 `Z3` 删除）
 - **通信与网络**：`SSH 22` / `VNC 5901` / `MJPEG 8080` / `JSON-RPC 9030`（仅限便携路由器局域网）；不提前写死 IP，连网后实测登记至 WPS 表 `Sheet3`
 - **备课期硬件节奏**：阶段一写代码无需硬件（纯电脑 + `pytest`）；阶段二真车联调核心需要 **1 号车 + 红胶带与简化道具 + TF 读卡器 + 正式便携路由器**（单车调 `T5/T6` 可先用手机热点应急），待 `T6b` 定下间距且确认中学空间长宽后再定制 2 张**卷筒发货**哑光赛道喷绘布；USB 无线网卡与 U 盘在 `P6` 踩雷时抽测验通，详见 [docs/02_备课任务书与选岗指南.md](docs/02_备课任务书与选岗指南.md) 第二节「备课各阶段所需硬件速查」

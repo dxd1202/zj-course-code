@@ -42,8 +42,12 @@ description: 清华大学自动化系「之江寻智」2027寒假实践核心组
 
 ## 3. 目标硬件与运行环境基线
 
-- **主控与系统**：Orange Pi AI Pro（Ubuntu 22.04 LTS aarch64，独立 Conda 环境 `masterpi`，Python 3.9）。
-- **底盘与外设**：Hiwonder MasterPi 麦轮底盘 + 4 自由度机械臂（舵机 ID `1` 为夹爪，`3/4/5/6` 为关节）+ USB 摄像头（`/dev/video0`，640×480）+ I2C 超声波（I2C 总线 `7`，扩展板 `0x7A`、超声波 `0x77`）。
+- **主控与系统**：香橙派 **Orange Pi AIpro（20T）**（主机名 `orangepiaipro-20t`，Ubuntu 22.04 LTS aarch64，独立 Conda 环境 `masterpi`，Python 3.9；最左侧为 DC 电源口、侧面带 Micro-USB 调试串口、仅 `HDMI0` 支持桌面输出）。
+- **底盘与外设**：幻尔 **Hiwonder MasterPi** 麦轮底盘 + 5 舵机机械臂（舵机 ID `1` 为夹爪，`3/4/5/6` 为四自由度关节）+ USB 摄像头（`/dev/video0`，640×480）+ I2C 发光超声波（I2C 总线 `7`，扩展板 `0x7A`、超声波 `0x77`；香橙派与扩展板通过 40-pin 引脚 3/5/6 的 3 根公对母杜邦线通信）。
+- **官方与上游参考文档**：
+  - 幻尔 MasterPi 官方文档：https://docs.hiwonder.com/projects/MasterPi/en/latest/ ｜ Wiki：https://wiki.hiwonder.com/projects/MasterPi/en/latest/ （注：原厂标配树莓派，本车主板替换为香橙派 AIpro，驱动与 I2C 总线 7 以 `thuasta/thuei-2` 为准）
+  - 香橙派 Orange Pi AIpro 官方资料与用户手册：http://www.orangepi.cn/html/hardWare/computerAndMicrocontrollers/service-and-support/Orange-Pi-AIpro.html ｜ 昇腾社区：https://www.hiascend.com/
+  - 清华自动化系适配仓库：https://github.com/thuasta/thuei-2
 - **通信端口**：`SSH 22`、`VNC 5901`、`MJPEG 8080`、`JSON-RPC 9030`（9030 无鉴权，仅限课堂便携路由器局域网开放）。
 - **锁定依赖**（见 [requirements.txt](requirements.txt)）：
   - **`numpy==1.26.4`（必须 `<2`）**；
@@ -85,7 +89,7 @@ description: 清华大学自动化系「之江寻智」2027寒假实践核心组
 1. **`tools/emergency_stop.py` 严禁初始化相机**：必须先写 `/tmp/thuei_estop` 标志文件 → 尝试 JSON-RPC `StopFunc`/`UnloadFunc`（超时 `1 s`，绝不阻塞）→ 直接循环 `Board.setMotor(1..4, 0)` 保持 `2 s`；支持 `--reset` 删除标志。
 2. **所有运行循环与主程序退出必须停轮**：`MasterPi.py` 外层加 `try/finally` 卸载玩法且四轮清零；`ReactorChallenge.run(img)` 每帧首行检查 `/tmp/thuei_estop`，遇任何异常先 `Board.setMotor(1..4, 0)` 再打印“当前状态 + 最后一行异常”，绝不长时间阻塞。
 3. **机械臂防硬掰**：`common/arm_actions.py` 严禁照抄上游 `ColorSorting.py` 的分拣坐标；每次调用 `setPitchRangeMoving` 必须检查返回 `False`（无解立刻停止并报错）；配置坐标为 `null` 时拒绝执行；机械臂仅在车辆完全停稳后动作。
-4. **单职责安全边界**：`tools/lab_calibrate.py` 只调阈值/ROI，**绝不驱动电机和机械臂**；`vision/status_light.py` 只输出判定结果，**绝不直接控车**；同一时刻只允许一个进程占用 `/dev/video0`。
+4. **单职责安全边界**：`tools/lab_calibrate.py` 做成轻量网页版滑块只调阈值/ROI（不依赖 VNC 弹窗），**绝不驱动电机和机械臂**；`vision/status_light.py` 只输出判定结果，**绝不直接控车**；同一时刻只允许一个进程占用 `/dev/video0`。
 5. **单参数配置化**：速度、ROI、超声波阈值、坐标、脉宽、超时时间全部从 `config/task_config.yaml` 读取，严禁硬编码在业务逻辑里。
 
 ### 5.4 明确不引入的技术与内容
